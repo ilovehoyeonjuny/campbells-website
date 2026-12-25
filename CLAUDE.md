@@ -1,0 +1,33 @@
+# Campbell's Compounding Pharmacy website
+
+This is the website at https://campbells-compounding.netlify.app. Netlify publishes whatever is on the `main` branch, usually within a minute.
+
+## How to make a change
+
+1. Start from the newest `main`.
+2. Make a new branch. Never commit straight to `main`.
+3. Edit the files in `site/`.
+4. Open a pull request into `main`. Say in plain words what changed and on which pages.
+5. Netlify adds a comment to the pull request with a preview link. Open it and check the change on a phone-size and a desktop-size screen.
+6. Stop there. Kevin reviews it and merges it, and that is what puts it live. Don't merge it yourself.
+
+## Where things are
+
+- `site/*.html`: one file per page. There is no build step, so what is in the file is what people see.
+- `site/site.css`: all the styles. Reuse the colors and classes already there.
+- `site/site.js`: opening-hours message, medicine search and menus.
+- `site/_redirects`: old web addresses and where they go now. Keep every line.
+- `DESIGN.md`: colors, fonts and rules for the look. Read it before changing how anything looks.
+
+The header, menu and footer are repeated in every page. If you change one, change it in all of them, including `404.html` and `thanks.html`. If you add a page, link to it from the menu and add it to `sitemap.xml`.
+
+## Rules for this site
+
+- This is a real pharmacy. Don't make up facts, prices, reviews, hours, staff or medicines. If you aren't sure, ask in the pull request.
+- Don't promise cures, "no side effects", free shipping or insurance coverage.
+- Keep the line saying compounded medicines are not FDA-approved on every page that has it.
+- Don't add a form that asks patients for health or personal information. Refills are by phone.
+- Don't change the doctor signup form's name (`new-prescriber`), its field names or its hidden fields, or the form will stop working.
+- `privacy.html` is a placeholder until the pharmacy sends its own notice. Don't write one.
+- Leave the `noindex` line and the "Website preview" line in the footer until Kevin says the site is launching.
+- This project is public. Never put passwords, keys, patient information or private notes in it.

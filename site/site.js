@@ -1,0 +1,47 @@
+/* Shared by the preview and the real site */
+function campbellsStatus(now){
+  // Houston time. On big holidays we don't know the hours, so we say to call.
+  var p={}; new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',weekday:'short',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(now).forEach(function(x){p[x.type]=x.value;});
+  var m=+p.month,d=+p.day,w=p.weekday,t=(+p.hour)*60+(+p.minute);
+  var holiday=(m===1&&d===1)||(m===7&&d===4)||(m===12&&d===25)||(m===5&&w==='Mon'&&d>24)||(m===9&&w==='Mon'&&d<8)||(m===11&&w==='Thu'&&d>21&&d<29);
+  if(holiday){ return 'Holiday today. Call to check our hours.'; }
+  if(w==='Sat'||w==='Sun'){ return 'Closed today. Open Monday at 9:30am.'; }
+  if(t<570){ return 'Opens today at 9:30am.'; }
+  if(t<1050){ return 'Open now until 5:30pm.'; }
+  return w==='Fri'?'Closed now. Open Monday at 9:30am.':'Closed now. Open tomorrow at 9:30am.';
+}
+function campbellsUI(root){
+  try{ var s=campbellsStatus(new Date()); root.querySelectorAll('[data-status]').forEach(function(e){ e.textContent=s; e.hidden=false; }); }catch(err){}
+  var box=root.querySelector('.find-box');
+  if(box){
+    box.hidden=false;
+    var q=box.querySelector('input'), none=root.querySelector('.find-none');
+    q.addEventListener('input',function(){
+      var words=q.value.toLowerCase().trim().split(/\s+/).filter(Boolean), n=0;
+      root.querySelectorAll('.fg').forEach(function(g){
+        var any=false, name=g.querySelector('h3').textContent;
+        g.querySelectorAll('li').forEach(function(li){
+          var t=(name+' '+li.textContent+' '+li.getAttribute('data-k')).toLowerCase();
+          var hit=words.every(function(x){ return t.indexOf(x)>-1||(x.length>3&&x.slice(-1)==='s'&&t.indexOf(x.slice(0,-1))>-1); });
+          li.hidden=!hit; if(hit){ any=true; n++; }
+        });
+        g.hidden=!any;
+      });
+      none.textContent=!words.length?'':n?n+(n===1?' match.':' matches.'):'No match here. Call and ask a pharmacist, because this list isn\u2019t everything.';
+    });
+  }
+}
+function campbellsMenus(doc){
+  function closeAll(except){ doc.querySelectorAll('.top-menu[open],.nav-dd[open]').forEach(function(m){ if(m!==except){ m.removeAttribute('open'); } }); }
+  doc.addEventListener('click',function(e){ var t=e.target, m=t.closest&&t.closest('.top-menu,.nav-dd'); closeAll(m&&!(t.closest('a'))?m:null); });
+  doc.addEventListener('keydown',function(e){ if(e.key==='Escape'){ var o=doc.querySelector('.top-menu[open],.nav-dd[open]'); if(o){ o.removeAttribute('open'); o.querySelector('summary').focus(); } } });
+}
+
+var quickObs=null;
+function quick(doc){
+  var bar=doc.getElementById('quick'), actions=doc.querySelector('.hero-actions');
+  if(quickObs){ quickObs.disconnect(); quickObs=null; }
+  if(bar&&actions&&'IntersectionObserver' in window){ quickObs=new IntersectionObserver(function(en){ var e=en[0]; bar.classList.toggle('is-on',!e.isIntersecting&&e.boundingClientRect.top<0); }); quickObs.observe(actions); }
+}
+
+document.documentElement.classList.add('js'); campbellsMenus(document); campbellsUI(document); quick(document);
