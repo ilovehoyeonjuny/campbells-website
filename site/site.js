@@ -1,14 +1,28 @@
 /* Shared by the preview and the real site */
+function campbellsSpecial(day){
+  // Days when the hours may be different. "day" is a Houston calendar day held as a UTC date.
+  var m=day.getUTCMonth()+1,d=day.getUTCDate(),w=day.getUTCDay();
+  if((m===1&&d===1)||(m===7&&d===4)||(m===12&&d===25)||(m===5&&w===1&&d>24)||(m===9&&w===1&&d<8)||(m===11&&w===4&&d>21&&d<29)){ return 'holiday'; }
+  if((m===12&&(d===24||d===31))||(m===11&&w===5&&d>22&&d<30)){ return 'near'; }
+  // A weekend holiday is often taken on the Friday before or the Monday after
+  if((w===1&&((m===7&&d===5)||(m===12&&d===26)||(m===1&&d===2)))||(w===5&&m===7&&d===3)){ return 'near'; }
+  return '';
+}
 function campbellsStatus(now){
-  // Houston time. On big holidays we don't know the hours, so we say to call.
-  var p={}; new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',weekday:'short',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(now).forEach(function(x){p[x.type]=x.value;});
-  var m=+p.month,d=+p.day,w=p.weekday,t=(+p.hour)*60+(+p.minute);
-  var holiday=(m===1&&d===1)||(m===7&&d===4)||(m===12&&d===25)||(m===5&&w==='Mon'&&d>24)||(m===9&&w==='Mon'&&d<8)||(m===11&&w==='Thu'&&d>21&&d<29);
-  if(holiday){ return 'Holiday today. Call to check our hours.'; }
-  if(w==='Sat'||w==='Sun'){ return 'Closed today. Open Monday at 9:30am.'; }
-  if(t<570){ return 'Opens today at 9:30am.'; }
-  if(t<1050){ return 'Open now until 5:30pm.'; }
-  return w==='Fri'?'Closed now. Open Monday at 9:30am.':'Closed now. Open tomorrow at 9:30am.';
+  // Houston time. When we can't be sure of the hours, we say to call.
+  var p={}; new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',year:'numeric',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(now).forEach(function(x){p[x.type]=x.value;});
+  var today=new Date(Date.UTC(+p.year,p.month-1,+p.day)),w=today.getUTCDay(),t=(+p.hour)*60+(+p.minute),weekend=w===0||w===6;
+  if(!weekend){
+    var s=campbellsSpecial(today);
+    if(s==='holiday'){ return 'Holiday today. Call to check our hours.'; }
+    if(s==='near'){ return 'Holiday hours today. Call before you come.'; }
+    if(t<570){ return 'Opens today at 9:30am.'; }
+    if(t<1050){ return 'Open now until 5:30pm.'; }
+  }
+  var next=new Date(today); do{ next.setUTCDate(next.getUTCDate()+1); }while(next.getUTCDay()===0||next.getUTCDay()===6);
+  var shut=weekend?'Closed today. ':'Closed now. ';
+  if(campbellsSpecial(next)){ return shut+'Call to check holiday hours.'; }
+  return shut+'Open '+(weekend||w===5?'Monday':'tomorrow')+' at 9:30am.';
 }
 function campbellsUI(root){
   try{ var s=campbellsStatus(new Date()); root.querySelectorAll('[data-status]').forEach(function(e){ e.textContent=s; e.hidden=false; }); }catch(err){}

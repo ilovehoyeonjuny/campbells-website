@@ -10,7 +10,7 @@
   --ink:#003449;      /* navigation bar and headings on the current site */
   --slate:#2e596a;    /* the active navigation tab */
   --aqua:#d5eef1;     /* the phone block and panels */
-    --mint:#acf1bd;     /* the "Take control of your life" band */
+    --mint:#acf1bd;     /* the "choose your own pharmacy" band */
   --navy:#054886;     /* logo blue */
   --leaf:#28ba4c;     /* logo leaves */
   --signal:#f9114a;   /* the plus sign */
@@ -128,14 +128,11 @@ h3{font-size:1.5rem;line-height:1.18}
 
 /* Hero: the logo in front of the team */
 .hero{position:relative;overflow:hidden;padding:3rem 0 3.5rem;background:var(--ink);color:#fff;text-align:center}
-.hero::before{content:"";position:absolute;inset:0;background:url(/img/team-soft.jpg) 50% 30%/cover;animation:hero-settle 3.6s cubic-bezier(.2,.7,.2,1) both}
-.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 80% 70% at 50% 40%,rgba(0,52,73,.68) 0,rgba(0,52,73,.92) 100%)}
 .hero .wrap{position:relative;z-index:1}
-.hero .wrap>*{animation:hero-rise .8s cubic-bezier(.2,.7,.2,1) both}
-.hero .wrap>:nth-child(2){animation-delay:.12s}
-.hero .wrap>:nth-child(3){animation-delay:.2s}
-.hero .wrap>:nth-child(n+4){animation-delay:.28s}
-@keyframes hero-settle{from{transform:scale(1.09)}to{transform:none}}
+.hero-text>*,.hero-photo{animation:hero-rise .8s cubic-bezier(.2,.7,.2,1) both}
+.hero-text>:nth-child(2){animation-delay:.12s}
+.hero-text>:nth-child(3){animation-delay:.2s}
+.hero-text>:nth-child(n+4),.hero-photo{animation-delay:.28s}
 @keyframes hero-rise{from{opacity:0;transform:translateY(.875rem)}to{opacity:1;transform:none}}
 .hero-mark{position:relative;width:min(72vw,17rem);margin:0 auto;aspect-ratio:989/616}
 .hero-mark img{position:absolute;top:-51.95%;left:-32.36%;width:164.71%;max-width:none}
@@ -249,8 +246,6 @@ h3{font-size:1.5rem;line-height:1.18}
 /* The practice */
 .practice .wrap{display:grid;gap:2rem;grid-template-areas:"head" "photo" "text" "people"}
 .practice h2{grid-area:head}
-.practice-photo{grid-area:photo}
-.practice-photo img{width:100%;border-radius:1.25rem}
 .practice-text{grid-area:text;display:grid;gap:1.125rem}
 .practice-text p{max-width:33em}
 .people{grid-area:people;margin-top:.5rem;padding-top:2rem;border-top:1px solid var(--rule)}
@@ -264,7 +259,6 @@ h3{font-size:1.5rem;line-height:1.18}
 @media (min-width:60em){
   .practice .wrap{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-areas:"head head" "photo text" "people people";gap:0 4.5rem;align-items:center}
   .practice h2{max-width:13em;margin-bottom:3rem}
-  .practice-photo img{border-radius:1.75rem}
   .people{margin-top:4rem;padding-top:3rem}
   .people h3{font-size:2.25rem}
   .people-list{grid-template-columns:repeat(4,minmax(0,1fr));gap:2rem;margin-top:2.25rem}
@@ -456,7 +450,6 @@ summary:hover .tgl{background:var(--ink);color:#fff}
 .people-list .who-role{display:block;margin-top:.25rem;font-size:var(--t-small);line-height:1.4}
 .people-list .tgl{position:absolute;top:4.75rem;left:4.75rem;width:2rem;height:2rem;background:#fff;box-shadow:0 0 0 3px #fff}
 .people-list details p{max-width:22em;margin-top:.625rem;font-size:var(--t-small);line-height:1.5}
-.practice-photo img{border-radius:999px}
 @media (min-width:60em){
   .people-list .who{margin-top:1.25rem}
   .people-list .tgl{top:7.5rem;left:7.5rem;width:2.25rem;height:2.25rem}
@@ -692,9 +685,44 @@ main .opt h2{font-size:var(--t-h3)}
 .inner main .how h2{font-size:var(--t-h3)}
 .how .steps{margin-top:1.25rem}
 .loc-tel{min-height:2.75rem}
-@media (min-width:64em) and (max-width:74.99em){.top-hours b{display:none}}
 @media (min-width:60em){.foot-cols{grid-template-columns:1fr .85fr 1.7fr}.foot-nav{grid-template-columns:1fr 1fr;align-content:start}}
 @media (min-width:60em){.foot .wrap{grid-template-columns:minmax(0,.62fr) minmax(0,2fr);gap:3rem 4rem}}
 /* On phones the numbers come before the steps, and the artwork takes less room */
 @media (max-width:59.99em){.call-first .callcard{order:-1}}
 @media (max-width:39.99em){.page-art{height:7rem}.page-art svg{height:4.75rem}.page-art.is-icon svg{width:4.75rem;height:4.75rem}}
+
+/* Home hero: the words, then a clear photo of the team */
+.hero-photo{display:block;width:100%;height:auto;margin-top:2rem;border-radius:1.5rem}
+@media (max-width:39.99em){.hero{padding-bottom:0}.hero-photo{width:100vw;max-width:none;margin-inline:calc(50% - 50vw);border-radius:0}}
+@media (min-width:64em){
+  .hero{min-height:0;padding:4rem 0}
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:3rem;align-items:center;text-align:left}
+  .hero-mark{width:15rem;margin:0}
+  .hero h1{font-size:clamp(2.75rem,4.9vw,4.125rem)}
+  .hero .lede{margin-inline:0}
+  .hero-actions{justify-content:flex-start}
+  .hero-photo{margin-top:0;border-radius:2rem}
+}
+/* Lance's story, beside his photo */
+.say-text{grid-area:q}
+.say-text p{max-width:34em;margin-top:1.125rem}
+.say-text .more{margin-top:1.25rem}
+@media (min-width:60em){.say-text{align-self:end}.say-story figcaption{padding-bottom:4rem}}
+/* The pharmacists, now a section of their own */
+.is-people .wrap{display:block}
+.is-people .people{margin-top:0;padding-top:0;border-top:0}
+.opt .book{margin-top:1.25rem;color:var(--ink);font-weight:600}
+.opt .book+.cta-actions{margin-top:.625rem}
+/* Today's hours show on every screen. Below 75em there is room for one line, so it is today's. */
+@media (max-width:74.99em){
+  .top-hours{display:block}
+  .top-hours .long{display:none}
+  .top-hours .short{display:inline}
+  .top-hours b{display:inline}
+  .top-hours b[hidden]{display:none}
+  .top-hours:has(b:not([hidden])) .short{display:none}
+}
+@media (max-width:47.99em){
+  .top-strip .wrap{flex-wrap:wrap;gap:0 .75rem;padding-top:.5rem}
+  .top-hours{width:100%;text-align:center}
+}

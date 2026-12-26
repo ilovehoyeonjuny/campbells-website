@@ -25,12 +25,14 @@ One shape, the capsule from the logo badge: buttons, cards, photos and icon pane
 - Keyboard focus is a 3px outline. Buttons are at least 40px tall
 
 ## Motion
-Hero settles once. Icons lift slightly on hover. All motion is off when the visitor asks for less.
+The home page words and photo fade in once. Icons lift slightly on hover. All motion is off when the visitor asks for less.
 
 ## Do
 - Say "with a prescription" and "ask your doctor" next to anything medical
 - Keep the FDA line on every medicine page
 - Put useful sentences on the page, not behind a tap
+- Show real, clear photos of the team. The team photo is small, so don't stretch it past about 700px wide on a computer
+- Show today's hours at the top on every screen size
 
 ## Don't
 - Promise free shipping, cures, or "no side effects"
