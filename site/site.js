@@ -25,7 +25,7 @@ function campbellsStatus(now){
   return shut+'Open '+(weekend||w===5?'Monday':'tomorrow')+' at 9:30am.';
 }
 function campbellsUI(root){
-  try{ var s=campbellsStatus(new Date()), b=document.body; if(b&&b.getAttribute('data-clock')==='eastern'){ s=s.replace('9:30am','10:30am').replace('5:30pm','6:30pm'); } root.querySelectorAll('[data-status]').forEach(function(e){ e.textContent=s; e.hidden=false; }); }catch(err){}
+  try{ var s=campbellsStatus(new Date()), b=document.body; if(b&&b.getAttribute('data-clock')==='eastern'){ s=s.replace('9:30am','10:30am Eastern').replace('5:30pm','6:30pm Eastern'); } root.querySelectorAll('[data-status]').forEach(function(e){ e.textContent=s; e.hidden=false; }); }catch(err){}
   var box=root.querySelector('.find-box');
   if(box){
     box.hidden=false;
