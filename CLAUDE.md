@@ -5,11 +5,12 @@ This is the website at https://campbells-compounding.netlify.app. Netlify publis
 ## How to make a change
 
 1. Start from the newest `main`.
-2. Make a new branch. Never commit straight to `main`.
+2. Make a new branch. Never commit straight to `main`, because that skips the preview.
 3. Edit the files in `site/`.
 4. Look at the changed pages at phone width and desktop width, and click the links you touched.
 5. Open a pull request into `main`. Say in plain words what changed and on which pages. Netlify adds a preview link to it, which only opens for people on Kevin's Netlify account.
-6. Stop there. Kevin reviews it and merges it, and that is what puts it live. Don't merge it yourself.
+6. Show the person you're working with how the changed pages look. When they say it looks good, merge the pull request. That puts it live, so never merge something they haven't seen.
+7. Check the live site a minute or two later. If something broke, undo it by reverting that pull request.
 
 ## Where things are
 
