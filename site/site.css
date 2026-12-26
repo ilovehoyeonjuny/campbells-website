@@ -723,6 +723,7 @@ main .opt h2{font-size:var(--t-h3)}
   .top-hours:has(b:not([hidden])) .short{display:none}
 }
 @media (max-width:47.99em){
-  .top-strip .wrap{flex-wrap:wrap;gap:0 .75rem;padding-top:.5rem}
-  .top-hours{width:100%;text-align:center}
+  .top-strip .wrap{flex-wrap:wrap;align-content:flex-end;gap:0 .75rem;height:4rem}
+  .top-hours{width:100%;text-align:center;white-space:nowrap}
+  .top-logo{top:4rem}
 }
