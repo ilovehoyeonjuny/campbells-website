@@ -1,6 +1,6 @@
 # Campbell's Compounding Pharmacy website
 
-The files for https://campbells-compounding.netlify.app
+These are the files for https://campbells-compounding.netlify.app
 
 - The website is in the `site` folder.
 - To change something, make a branch and open a pull request. Netlify posts a preview link on it.
