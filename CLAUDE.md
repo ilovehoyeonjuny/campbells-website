@@ -17,6 +17,8 @@ This is the website at https://campbells-compounding.netlify.app. Netlify publis
 - `site/*.html`: one file per page. There is no build step, so what is in the file is what people see.
 - `site/site.css`: all the styles. Reuse the colors and classes already there.
 - `site/site.js`: opening-hours message, medicine search and menus.
+- `site/sugar-land.html` and `site/kirby.html`: one page per pharmacy. If an address, phone, fax or hours change, change them here, on the home and contact pages, in every footer, and in the `application/ld+json` block on those four pages.
+- `site/robots.txt` and `site/sitemap.xml`: for Google. They use the real web address, so they start to matter on launch day.
 - `site/_redirects`: old web addresses and where they go now. Keep every line.
 - `DESIGN.md`: colors, fonts and rules for the look. Read it before changing how anything looks.
 
@@ -30,5 +32,7 @@ The header, menu and footer are repeated in every page. If you change one, chang
 - Don't add a form that asks patients for health or personal information. Refills are by phone.
 - Don't change the doctor signup form's name (`new-prescriber`), its field names or its hidden fields, or the form will stop working.
 - `privacy.html` is a placeholder until the pharmacy sends its own notice. Don't write one.
+- Don't say which insurance plans they take, or that they offer automatic refills, until the pharmacy confirms it.
+- `404.html` and `thanks.html` keep their `noindex` line after launch.
 - Leave the `noindex` line and the "Website preview" line in the footer until Kevin says the site is launching.
 - This project is public. Never put passwords, keys, patient information or private notes in it.

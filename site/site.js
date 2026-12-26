@@ -25,23 +25,33 @@ function campbellsStatus(now){
   return shut+'Open '+(weekend||w===5?'Monday':'tomorrow')+' at 9:30am.';
 }
 function campbellsUI(root){
-  try{ var s=campbellsStatus(new Date()); root.querySelectorAll('[data-status]').forEach(function(e){ e.textContent=s; e.hidden=false; }); }catch(err){}
+  try{ var s=campbellsStatus(new Date()), b=document.body; if(b&&b.getAttribute('data-clock')==='eastern'){ s=s.replace('9:30am','10:30am').replace('5:30pm','6:30pm'); } root.querySelectorAll('[data-status]').forEach(function(e){ e.textContent=s; e.hidden=false; }); }catch(err){}
   var box=root.querySelector('.find-box');
   if(box){
     box.hidden=false;
     var q=box.querySelector('input'), none=root.querySelector('.find-none');
     q.addEventListener('input',function(){
-      var words=q.value.toLowerCase().trim().split(/\s+/).filter(Boolean), n=0;
-      root.querySelectorAll('.fg').forEach(function(g){
-        var any=false, name=g.querySelector('h3').textContent;
-        g.querySelectorAll('li').forEach(function(li){
-          var t=(name+' '+li.textContent+' '+li.getAttribute('data-k')).toLowerCase();
-          var hit=words.every(function(x){ return t.indexOf(x)>-1||(x.length>3&&x.slice(-1)==='s'&&t.indexOf(x.slice(0,-1))>-1); });
-          li.hidden=!hit; if(hit){ any=true; n++; }
+      // Skip small joining words, read "sugar-free" as two words, and match from the start of a word ("ed" is not "flavored").
+      var skip={a:1,an:1,and:1,the:1,'for':1,my:1,of:1,to:1,'with':1,'in':1,or:1,medicine:1,medication:1};
+      var words=q.value.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim().split(' ').filter(function(x){ return x&&!skip[x]; });
+      function has(t,x){ return (' '+t).indexOf(' '+x)>-1||(x.length>3&&x.slice(-1)==='s'&&(' '+t).indexOf(' '+x.slice(0,-1))>-1); }
+      function show(all){
+        var n=0;
+        root.querySelectorAll('.fg').forEach(function(g){
+          var any=false, name=g.querySelector('h3').textContent;
+          g.querySelectorAll('li').forEach(function(li){
+            var said=[].map.call(li.children,function(c){ return c.textContent; }).join(' ');
+            var t=(name+' '+said+' '+li.getAttribute('data-k')).toLowerCase().replace(/[^a-z0-9]+/g,' ');
+            var hit=!words.length||(all?words.every(function(x){ return has(t,x); }):words.some(function(x){ return x!=='free'&&has(t,x); }));
+            li.hidden=!hit; if(hit){ any=true; n++; }
+          });
+          g.hidden=!any;
         });
-        g.hidden=!any;
-      });
-      none.textContent=!words.length?'':n?n+(n===1?' match.':' matches.'):'No match here. Call and ask a pharmacist, because this list isn\u2019t everything.';
+        return n;
+      }
+      var n=show(true), near=false;
+      if(!n&&words.length>1){ n=show(false); near=n>0; }
+      none.textContent=!words.length?'':near?'No exact match. These are close, or call and ask a pharmacist.':n?n+(n===1?' match.':' matches.'):'No match here. Call and ask a pharmacist, because this list isn\u2019t everything.';
     });
   }
 }

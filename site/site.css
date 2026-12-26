@@ -727,3 +727,15 @@ main .opt h2{font-size:var(--t-h3)}
   .top-hours{width:100%;text-align:center;white-space:nowrap}
   .top-logo{top:4rem}
 }
+
+/* Pages for each pharmacy */
+.visit{margin-top:1rem;color:var(--ink);font-size:var(--t-lede);font-weight:500}
+.visit+.loc-near{margin-top:.375rem}
+.visit-hours{margin-top:2rem}
+.callcard .more,.facts .more{margin-top:.75rem}
+.loc-item h3 a{text-decoration-thickness:1.5px}
+.foot address b a{color:inherit}
+.head-actions{max-width:24rem}
+@media (min-width:40em){.head-actions{display:flex;flex-wrap:wrap;max-width:none}}
+/* The mobile menu now has two more lines, so it scrolls on short phones */
+.top-menu-panel{max-height:calc(100vh - 7.75rem);max-height:calc(100dvh - 7.75rem);overflow-y:auto;overscroll-behavior:contain}
