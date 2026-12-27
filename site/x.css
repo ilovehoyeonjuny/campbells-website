@@ -211,11 +211,14 @@
 .xd-btn.is-line .xd-go{background:var(--ink);color:#fff}
 .xd-btn.is-line:hover .xd-go{background:var(--mint);color:var(--ink)}
 .xd-label{color:var(--slate);font:500 var(--t-lede)/1.3 var(--body);font-variation-settings:normal;letter-spacing:0}
-.xd-hero{padding:3rem 0 3.5rem;text-align:center}
-.xd-logo{width:9rem;margin:0 auto;mix-blend-mode:multiply}
-.xd-hero h1{max-width:9em;margin:2rem auto 0;color:var(--ink);font-size:clamp(3rem,12.5vw,7.5rem);font-variation-settings:"opsz" 144,"SOFT" 100;line-height:.94;letter-spacing:-.035em}
-.xd-hero .lede{max-width:22em;margin:1.5rem auto 0}
+.xd-hero{padding:2rem 0 3.5rem}
+.xd-hero .wrap{display:grid;gap:2rem}
+.xd-logo{width:8.5rem;mix-blend-mode:multiply}
+.xd-hero h1{max-width:6.5em;margin-top:1.75rem;color:var(--ink);font-size:clamp(3.25rem,14vw,7.75rem);font-variation-settings:"opsz" 144,"SOFT" 100;line-height:.92;letter-spacing:-.035em}
+.xd-hero .lede{max-width:20em;margin-top:1.5rem}
 .xd-hero .xd-btn{margin-top:2rem}
+.xd-hero figure{margin:0;overflow:hidden;border-radius:1.5rem;background:#e9eced;aspect-ratio:4/4.2}
+.xd-hero figure img{width:100%;height:100%;object-fit:cover;object-position:50% 62%}
 .xd-who ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin-top:1.25rem}
 .xd-who a{position:relative;display:block;overflow:hidden;border-radius:1.5rem;background:var(--aqua);color:#fff;text-decoration:none;aspect-ratio:3/4}
 .xd-who img{width:100%;height:100%;object-fit:cover;filter:saturate(.9);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
@@ -252,11 +255,14 @@
 .x-d .faq{padding-top:4.5rem}
 @media (min-width:40em){.xd-cap span{display:block}.xd-help ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (min-width:60em){
-  .xd-hero{padding:5.5rem 0 6rem}
-  .xd-logo{width:10.5rem}
+  .xd-hero{padding:2.5rem 0 6rem}
+  .xd-hero .wrap{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:4rem;align-items:stretch}
+  .xd-hero-text{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:2rem 0}
+  .xd-logo{width:10rem}
   .xd-hero h1{margin-top:2.75rem}
   .xd-hero .lede{margin-top:2rem}
   .xd-hero .xd-btn{margin-top:2.5rem}
+  .xd-hero figure{border-radius:2rem;aspect-ratio:4/4.6;max-height:44rem}
   .xd-who ul{grid-template-columns:repeat(4,minmax(0,1fr));gap:1.25rem;margin-top:1.75rem}
   .xd-who a{border-radius:2rem}
   .xd-cap{left:1.5rem;right:1.5rem;bottom:1.5rem}
