@@ -901,3 +901,83 @@ h1,h2,h3,h4{letter-spacing:-.02em}
 
 /* Photo whose subject sits at the bottom edge: keep the bottom in view */
 .page-art.is-photo.is-low img{object-position:50% 100%}
+
+/* ================= Polish pass ================= */
+/* Type floor on phones: nothing under 15px, small text 16px */
+:root{--t-small:1rem}
+@media (min-width:60em){:root{--t-small:1.0625rem}}
+@media (max-width:59.99em){.top-strip{font-size:.9375rem}}
+@media (max-width:22.49em){.top-strip{font-size:min(.9375rem,4.15vw)}}
+p{text-wrap:pretty}
+/* Pressed state on every button */
+.btn:active,.xd-btn:active,.sx-call:active,.top-refill:active,.quick a:active,.sx-more a:active,.svc-grid a:active{transform:translateY(1px) scale(.985)}
+/* Pharmacy name links: a full-size tap area */
+.loc-item h3 a{padding-block:.5rem}
+/* Section headings on inner pages share one size */
+.inner main .forms h2,.inner main .faq h2{font-size:var(--t-h3)}
+.inner main .faq h2{margin-bottom:.5rem}
+
+/* Tap-to-open rows: the answer eases in (and the row grows smoothly where the browser can) */
+@keyframes ease-in-answer{from{opacity:0;transform:translateY(-.25rem)}to{opacity:1;transform:none}}
+.faq-list details[open]>:not(summary),.sx-fine details[open]>:not(summary),.xd-term details[open]>:not(summary){animation:ease-in-answer .28s ease both}
+@supports (interpolate-size:allow-keywords){
+  .faq-list details,.sx-fine details,.xd-term details{interpolate-size:allow-keywords}
+  .faq-list details::details-content,.sx-fine details::details-content,.xd-term details::details-content{block-size:0;overflow:clip;transition:block-size .3s ease,content-visibility .3s allow-discrete}
+  .faq-list details[open]::details-content,.sx-fine details[open]::details-content,.xd-term details[open]::details-content{block-size:auto}
+}
+
+/* Service pages: "More services" is one tidy grid, the same on every page */
+.sx-more ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+.sx-more a{display:flex;min-height:3.5rem;padding:.5rem 1rem;border-radius:1rem;background:#eaf6f8;font-weight:600;line-height:1.15;box-shadow:none}
+.sx-more a:hover{background:var(--aqua)}
+@media (max-width:21.25em){.sx-more ul{grid-template-columns:1fr}}
+@media (min-width:48em){.sx-more ul{grid-template-columns:repeat(4,minmax(0,1fr));gap:.75rem}.sx-more a{padding-inline:1.5rem;border-radius:99rem}}
+
+/* Service pages: short notes sit on open ruled rows, not in boxes */
+.sx-cards ul,.sx-cards ul.n2{display:block;border-bottom:1px solid rgba(0,52,73,.16)}
+.sx-cards li{padding:1.625rem 0 1.875rem;border-top:1px solid rgba(0,52,73,.16);border-radius:0;background:none;box-shadow:none}
+.sx-cards h2{font-size:clamp(1.625rem,6.2vw,2.25rem);line-height:1.08}
+.sx-cards p{max-width:32em;font-size:1.125rem}
+@media (min-width:60em){
+  .sx-cards li{display:grid;grid-template-columns:minmax(0,24rem) minmax(0,1fr);gap:3rem;align-items:baseline;padding:2.25rem 0 2.5rem}
+  .sx-cards p{margin-top:0;font-size:1.25rem}
+}
+/* Service pages: big words keep their note close */
+.sx-words li>span{font-size:1.1875rem}
+@media (min-width:60em){
+  .sx-words>.wrap>ul:first-of-type li{grid-template-columns:minmax(0,36rem) minmax(0,1fr);gap:3rem}
+  .sx-words b{font-size:clamp(3rem,5.4vw,4.5rem)}
+  .sx-words li>span{font-size:1.375rem;color:var(--ink)}
+}
+.sx-words+.say{margin-top:3.5rem}
+@media (min-width:60em){.sx-words+.say{margin-top:6rem}}
+/* Service pages: on wide screens the call band puts the numbers beside the line */
+@media (min-width:60em){
+  .sx-band{padding:4.25rem 0 4.5rem}
+  .sx-band .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 4rem}
+  .sx-band h2,.sx-band p{grid-column:1}
+  .sx-band h2{font-size:clamp(2.5rem,4.2vw,3.5rem)}
+  .sx-bandcalls{grid-column:2;grid-row:1/span 2;margin-top:0}
+}
+
+/* Customized medicine: heading on the left, the three steps on the right */
+@media (min-width:60em){
+  .how.is-one .wrap{grid-template-columns:minmax(0,1fr)}
+  .how.is-one .wrap>div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0 5rem;align-items:start}
+  .how.is-one h2,.how.is-one .how-intro{grid-column:1}
+  .how.is-one .how-intro{font-size:var(--t-lede);line-height:1.45}
+  .how.is-one .steps{grid-column:2;grid-row:1/span 3;margin-top:0}
+}
+
+/* Pharmacy pages: a small map of that pharmacy in the heading capsule */
+.page-photo.is-map{background:#fff}
+@media (max-width:59.99em){.page-photo.is-map{width:min(100%,26rem);height:auto;aspect-ratio:2/1}}
+.page-photo.is-map svg{display:block;width:100%;height:100%}
+@media (min-width:60em){.page-head .wrap:has(.is-map){grid-template-columns:minmax(0,1fr) 22rem}}
+.is-map .road{fill:none;stroke:var(--aqua);stroke-linecap:round;stroke-linejoin:round}
+.is-map text{font-family:var(--body);fill:var(--slate)}
+.is-map .tag{fill:var(--ink)}
+.is-map .tag-t{fill:#fff;font-weight:600}
+/* Phone menu: the two phone numbers get full-size tap areas */
+.top-menu-panel p a{display:inline-block;padding-block:.75rem}
+.top-menu-panel p{margin-top:.625rem;line-height:1.2}

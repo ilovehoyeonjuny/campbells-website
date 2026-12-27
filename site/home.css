@@ -42,12 +42,6 @@
 .xd-help li b{display:block;font:600 var(--t-h3)/1.1 var(--display);letter-spacing:-.015em}
 .xd-help li a>span:not(.xd-go){display:block;margin-top:.5rem;color:var(--slate);font-size:var(--t-small);line-height:1.4}
 .xd-help li .xd-go{position:absolute;top:1.25rem;right:1.25rem;background:var(--aqua)}
-.xd-what{padding:5rem 0}
-.xd-what .wrap{display:grid;gap:2.5rem}
-.xd-what figure{margin:0;overflow:hidden;border-radius:1.5rem;background:#e9eced;aspect-ratio:6/5}
-.xd-what img{width:100%;height:100%;object-fit:cover}
-.xd-what .lede{margin-top:1.25rem;color:var(--ink)}
-.xd-what p+p{margin-top:1rem}
 .xd-steps{margin:2rem 0;counter-reset:s;border-bottom:1px solid var(--rule)}
 .xd-steps li{display:grid;grid-template-columns:2.5rem minmax(0,1fr);gap:0 .5rem;padding:1rem 0 1.125rem;border-top:1px solid var(--rule);counter-increment:s}
 .xd-steps li::before{content:counter(s);grid-row:1/span 2;color:var(--slate);font:600 1.5rem/1.2 var(--display)}
@@ -78,9 +72,6 @@
   .xd-help li a{min-height:15rem;padding:2rem 2rem 2.25rem;border-radius:2rem}
   .xd-help li b{max-width:6em}
   .xd-help li .xd-go{top:auto;bottom:1.5rem;right:1.5rem}
-  .xd-what{padding:9rem 0}
-  .xd-what .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6rem;align-items:center}
-  .xd-what figure{border-radius:2rem;aspect-ratio:5/6}
   .xd-people{padding:8rem 0}
   .xd-people .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:6rem;align-items:center}
   .xd-people ul{margin-top:0;gap:2rem 1.5rem}
@@ -187,9 +178,9 @@
 @media (min-width:60em){.xd-lead b{font-size:min(3rem,3.4vw)}}
 
 /* "What is compounding?" opens on tap, so it only takes space when wanted */
-.xd-what{margin-top:-1.5rem;padding:0 0 1.75rem}
-.xd-what details{border:1px solid rgba(0,52,73,.14);border-radius:1.25rem;background:#fff}
-.xd-what summary{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:3.5rem;padding:.75rem 1rem .75rem 1.25rem;color:var(--ink);font:600 var(--t-lede)/1.25 var(--display)}
-.xd-what p{max-width:34em;padding:0 1.25rem 1.25rem;color:var(--slate)}
-.xd-what p a{color:var(--ink);font-weight:600;white-space:nowrap}
-@media (min-width:60em){.xd-what{margin-top:-2.75rem;padding-bottom:2.5rem}.xd-what details{max-width:40rem}}
+.xd-term{margin-top:-1.5rem;padding:0 0 1.75rem}
+.xd-term details{border:1px solid rgba(0,52,73,.14);border-radius:1.25rem;background:#fff}
+.xd-term summary{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:3.5rem;padding:.75rem 1rem .75rem 1.25rem;color:var(--ink);font:600 var(--t-lede)/1.25 var(--display)}
+.xd-term p{max-width:34em;padding:0 1.25rem 1.25rem;color:var(--slate)}
+.xd-term p a{color:var(--ink);font-weight:600;white-space:nowrap}
+@media (min-width:60em){.xd-term{margin-top:-2.75rem;padding-bottom:2.5rem}.xd-term summary{padding:.875rem 1.25rem .875rem 1.75rem}.xd-term p{padding:0 1.75rem 1.5rem}}
