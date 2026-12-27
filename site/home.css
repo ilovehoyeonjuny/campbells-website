@@ -175,3 +175,13 @@
 /* The hero uses Campbell's own team photo. It is small, so it is softened and darkened behind the words. */
 .xd-hero-bg{object-position:50% 35%;filter:blur(3px) saturate(.9);transform:scale(1.04)}
 .xd-hero-card::after{background:linear-gradient(to bottom,rgba(0,46,64,.72),rgba(0,46,64,.62) 45%,rgba(0,34,48,.86))}
+/* Tablets: the four photo cards sit in one row instead of a tall two-by-two block */
+@media (min-width:48em) and (max-width:59.99em){.xd-who ul{grid-template-columns:repeat(4,minmax(0,1fr))}.xd-who a{border-radius:1.25rem}.xd-cap{left:.875rem;right:.875rem;bottom:.875rem}.xd-cap b{font-size:1.125rem}.xd-cap span{display:none}.xd-who .xd-go{width:2rem;height:2rem;top:.625rem;right:.625rem}}
+/* Simple home: quiet new-patient link in the hero, two closing links under the locations */
+.xd-newlink{margin-top:1.25rem;font-size:var(--t-small)}
+.xd-newlink a{display:inline-block;padding:.75rem .5rem;color:#fff;text-underline-offset:.25em}
+.xd-more{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1rem}
+.x-d .loc{padding-top:4.5rem}
+@media (min-width:60em){.x-d .loc{padding-top:8rem}.xd-more{margin-top:1.5rem}}
+.xd-lead b{font-size:min(3rem,7.4vw);overflow-wrap:normal}
+@media (min-width:60em){.xd-lead b{font-size:min(3rem,3.4vw)}}
