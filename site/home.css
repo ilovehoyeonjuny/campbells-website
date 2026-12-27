@@ -1,6 +1,6 @@
 /* Home page styles. The rest of the site uses site.css only. */
 .x-face{display:block;object-fit:cover;background:var(--aqua)}
-.x-face-blank{display:grid;place-items:center;color:var(--ink);font:500 2.25rem/1 var(--display)}
+.x-face-blank{display:grid;place-items:center;color:var(--ink);font:600 2.25rem/1 var(--display)}
 /* ---------- D. Quiet: few elements, big photo cards, generous space ---------- */
 .x-d{background:#f6fafb}
 .x-d .faq,.x-d .loc{background:#f6fafb}
@@ -32,14 +32,14 @@
 .xd-who img{width:100%;height:100%;object-fit:cover;filter:saturate(.9);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .xd-who a::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(to top,rgba(0,36,51,.82),rgba(0,36,51,0))}
 .xd-cap{position:absolute;z-index:1;left:1rem;right:1rem;bottom:1rem}
-.xd-cap b{display:block;font:500 clamp(1.25rem,5vw,2rem)/1.05 var(--display);letter-spacing:-.015em}
+.xd-cap b{display:block;font:600 clamp(1.25rem,5vw,2rem)/1.05 var(--display);letter-spacing:-.015em}
 .xd-cap span{display:none;margin-top:.375rem;font-size:var(--t-small);line-height:1.35}
 .xd-who .xd-go{position:absolute;z-index:1;top:.75rem;right:.75rem;width:2.25rem;height:2.25rem}
 .xd-who a:hover img{transform:scale(1.04)}
 .xd-help{padding:3.5rem 0 0}
 .xd-help ul{display:grid;gap:.75rem;margin-top:1.25rem}
 .xd-help li a{position:relative;display:block;height:100%;padding:1.5rem 4.5rem 1.625rem 1.5rem;border-radius:1.5rem;background:#fff;color:var(--ink);text-decoration:none;box-shadow:0 0 0 1px rgba(0,52,73,.08)}
-.xd-help li b{display:block;font:500 var(--t-h3)/1.1 var(--display);letter-spacing:-.015em}
+.xd-help li b{display:block;font:600 var(--t-h3)/1.1 var(--display);letter-spacing:-.015em}
 .xd-help li a>span:not(.xd-go){display:block;margin-top:.5rem;color:var(--slate);font-size:var(--t-small);line-height:1.4}
 .xd-help li .xd-go{position:absolute;top:1.25rem;right:1.25rem;background:var(--aqua)}
 .xd-what{padding:5rem 0}
@@ -50,7 +50,7 @@
 .xd-what p+p{margin-top:1rem}
 .xd-steps{margin:2rem 0;counter-reset:s;border-bottom:1px solid var(--rule)}
 .xd-steps li{display:grid;grid-template-columns:2.5rem minmax(0,1fr);gap:0 .5rem;padding:1rem 0 1.125rem;border-top:1px solid var(--rule);counter-increment:s}
-.xd-steps li::before{content:counter(s);grid-row:1/span 2;color:var(--slate);font:500 1.5rem/1.2 var(--display)}
+.xd-steps li::before{content:counter(s);grid-row:1/span 2;color:var(--slate);font:600 1.5rem/1.2 var(--display)}
 .xd-steps h3{font:600 var(--t-body)/1.35 var(--body);font-variation-settings:normal;letter-spacing:0}
 .xd-steps p{margin-top:.125rem;font-size:var(--t-small);line-height:1.5}
 .xd-people{padding:4.5rem 0;background:#fff}
@@ -58,7 +58,7 @@
 .xd-story .xd-btn{margin-top:1.75rem}
 .xd-people ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.75rem 1rem;margin-top:3rem}
 .xd-people .x-face{width:100%;height:auto;aspect-ratio:1;border-radius:1.5rem}
-.xd-people li b{display:block;margin-top:.875rem;color:var(--ink);font:500 var(--t-h4)/1.2 var(--display)}
+.xd-people li b{display:block;margin-top:.875rem;color:var(--ink);font:600 var(--t-h4)/1.2 var(--display)}
 .xd-people li span:last-child{font-size:var(--t-small)}
 .x-d .faq{padding-top:4.5rem}
 @media (min-width:40em){.xd-cap span{display:block}.xd-help ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -127,7 +127,7 @@
 .xd-btn.is-ghost:hover{background:#fff;color:var(--ink)}
 .xd-lead{display:grid;gap:1.5rem;margin-top:.75rem;padding:1.75rem 1.5rem 2rem;border-radius:1.5rem;background:var(--ink);color:#fff;text-decoration:none}
 .xd-lead:hover{color:#fff}
-.xd-lead b{display:block;font:500 clamp(1.875rem,7vw,3rem)/1.05 var(--display);letter-spacing:-.02em}
+.xd-lead b{display:block;font:600 clamp(1.875rem,7vw,3rem)/1.05 var(--display);letter-spacing:-.02em}
 .xd-lead>span:first-child>span{display:block;max-width:24em;margin-top:.75rem;color:var(--aqua);line-height:1.5}
 .xd-lead .xd-btn{justify-self:start}
 .xd-lead:hover .xd-btn{background:var(--mint)}
