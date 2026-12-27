@@ -256,13 +256,13 @@
 @media (min-width:40em){.xd-cap span{display:block}.xd-help ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (min-width:60em){
   .xd-hero{padding:2.5rem 0 6rem}
-  .xd-hero .wrap{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:4rem;align-items:stretch}
+  .xd-hero .wrap{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:4rem;align-items:center}
   .xd-hero-text{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:2rem 0}
   .xd-logo{width:10rem}
   .xd-hero h1{margin-top:2.75rem}
   .xd-hero .lede{margin-top:2rem}
   .xd-hero .xd-btn{margin-top:2.5rem}
-  .xd-hero figure{border-radius:2rem;aspect-ratio:4/4.6;max-height:44rem}
+  .xd-hero figure{width:100%;min-width:0;border-radius:2rem;aspect-ratio:4/4.4}
   .xd-who ul{grid-template-columns:repeat(4,minmax(0,1fr));gap:1.25rem;margin-top:1.75rem}
   .xd-who a{border-radius:2rem}
   .xd-cap{left:1.5rem;right:1.5rem;bottom:1.5rem}
