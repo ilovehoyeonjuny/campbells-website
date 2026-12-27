@@ -778,3 +778,9 @@ body:not(.x-d){background:#f6fafb}
 body:not(.x-d) .page-head{margin:.625rem .625rem 0;border-radius:1.5rem}
 body:not(.x-d) .callcard,body:not(.x-d) .ask-card{background:#fff;box-shadow:0 0 0 1px rgba(0,52,73,.08)}
 @media (min-width:60em){body:not(.x-d) .page-head{margin:1rem 1rem 0;border-radius:2rem}}
+
+/* Photos in place of drawings: the page heading picture and the plain service links */
+.page-art.is-photo{display:block;height:auto;aspect-ratio:16/10;overflow:hidden;border-radius:1.25rem;background:var(--slate)}
+.page-art.is-photo img{width:100%;height:100%;object-fit:cover}
+.more-svc .svc-grid.is-compact a{padding-left:1.25rem}
+@media (min-width:60em){.page-art.is-photo{aspect-ratio:4/3;border-radius:1.5rem}}
