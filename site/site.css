@@ -969,15 +969,61 @@ p{text-wrap:pretty}
   .how.is-one .steps{grid-column:2;grid-row:1/span 3;margin-top:0}
 }
 
-/* Pharmacy pages: a small map of that pharmacy in the heading capsule */
-.page-photo.is-map{background:#fff}
-@media (max-width:59.99em){.page-photo.is-map{width:min(100%,26rem);height:auto;aspect-ratio:2/1}}
+/* Pharmacy pages: a drawn street map of that pharmacy's neighbourhood in the heading. Tapping it opens directions. */
+.page-photo.is-map{display:block;overflow:hidden;height:auto;aspect-ratio:330/203;border-radius:1.5rem;background:#e3f2f4}
 .page-photo.is-map svg{display:block;width:100%;height:100%}
-@media (min-width:60em){.page-head .wrap:has(.is-map){grid-template-columns:minmax(0,1fr) 22rem}}
-.is-map .road{fill:none;stroke:var(--aqua);stroke-linecap:round;stroke-linejoin:round}
-.is-map text{font-family:var(--body);fill:var(--slate)}
+.is-map .rd{fill:none;stroke:#fff;stroke-linecap:round;stroke-linejoin:round}
+.is-map .fwy{fill:none;stroke:#a3d5dc}
+.is-map text{font-family:var(--body)}
+.is-map .rn{fill:var(--slate);font-size:23px;font-weight:500}
+.is-map .pl{fill:var(--ink);font-size:25px;font-weight:600}
+.is-map .sh{fill:var(--ink)}
+.is-map .sh-t{fill:#fff;font-size:22px;font-weight:600}
 .is-map .tag{fill:var(--ink)}
-.is-map .tag-t{fill:#fff;font-weight:600}
+.is-map .tag-t{fill:#fff;font-size:27px;font-weight:600}
+.is-map .cr{fill:var(--slate);font-size:15px;font-weight:500}
+.page-photo.is-map{transition:box-shadow .2s}
+.page-photo.is-map:hover{box-shadow:0 0 0 3px var(--mint)}
+@media (max-width:59.99em){.page-photo.is-map{width:min(100%,26rem)}}
 /* Phone menu: the two phone numbers get full-size tap areas */
 .top-menu-panel p a{display:inline-block;padding-block:.75rem}
 .top-menu-panel p{margin-top:.625rem;line-height:1.2}
+
+/* Refill: the two phone numbers are the heading's main action */
+.head-calls{display:grid;gap:.75rem;align-content:center}
+.head-call{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.125rem 1rem;min-height:5.25rem;padding:1rem 1.25rem 1.125rem 1.5rem;border-radius:1.5rem;background:#fff;color:var(--ink);text-decoration:none;transition:background-color .2s}
+.head-call span{grid-column:1;color:var(--slate);font-size:var(--t-small);line-height:1.2}
+.head-call b{grid-column:1;font:600 clamp(1.625rem,7.6vw,2.25rem)/1.1 var(--display);letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.head-call svg{grid-column:2;grid-row:1/span 2;width:2.75rem;height:2.75rem;stroke-width:1.2}
+.head-call:hover{background:var(--mint);color:var(--ink)}
+.head-call:active{transform:translateY(1px) scale(.985)}
+@media (min-width:60em){.head-call{padding:1.25rem 1.5rem 1.375rem 1.75rem}.head-call b{font-size:2.5rem}}
+/* Refill: the three steps run across on wide screens */
+.how.is-row .wrap{grid-template-columns:minmax(0,1fr);gap:0}
+@media (min-width:60em){
+  .how.is-row .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 3.5rem;margin-top:1.5rem;border-bottom:0}
+  .how.is-row .steps li{display:block;padding:1.75rem 0 0}
+  .how.is-row .steps li::before{display:block;margin-bottom:1.5rem}
+  .how.is-row .steps p{max-width:20em}
+}
+.sx-cards.is-tight{padding:0 0 4.5rem}
+@media (min-width:60em){.sx-cards.is-tight{padding:0 0 7rem}}
+/* Prescribers: phone and fax first, then the list, then the signup with its form beside the words */
+.inner main .find h2,.inner main .signup h2,.inner main .reach h2{font-size:var(--t-h3)}
+.reach-head p{max-width:34em;margin-top:.75rem;color:var(--slate)}
+.reach-list{margin-top:1.5rem;border-bottom:1px solid var(--rule)}
+.reach-list li{display:grid;gap:.125rem;padding:1.25rem 0 1.375rem;border-top:1px solid var(--rule)}
+.reach-list b{color:var(--ink);font:600 var(--t-h4)/1.2 var(--display);letter-spacing:-.012em}
+.reach-list .loc-tel{margin-top:.25rem;font-size:var(--t-h3)}
+.reach-list .loc-tel svg{width:2.25rem;height:2.25rem}
+.reach-list span{color:var(--ink);font-size:var(--t-body);font-weight:500;font-variant-numeric:tabular-nums}
+@media (min-width:48em){
+  .reach-list li{grid-template-columns:minmax(0,1fr) auto minmax(0,15rem);align-items:center;gap:2rem;padding:1.5rem 0 1.625rem}
+  .reach-list .loc-tel{margin-top:0}
+  .reach-list span{text-align:right}
+}
+.signup-intro .lede{margin-top:1rem}
+@media (min-width:60em){
+  .signup .wrap{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:5rem;align-items:start}
+  .signup form{margin-top:0}
+}

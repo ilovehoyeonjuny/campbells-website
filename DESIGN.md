@@ -25,7 +25,8 @@ One shape, the capsule from the logo badge: buttons, cards, photos and icon pane
 - Keyboard focus is a 3px outline. Buttons and links you tap are at least 44px tall
 - Service pages: short notes sit on open ruled rows (title on the left, text on the right on wide screens), not in boxes. "More services" is one aligned grid on every page
 - Heading photos are calm scenery or the thing itself. No faces next to a condition, and nothing that assumes a visitor's hobby, gender or family
-- Each pharmacy page shows a small drawn map of that pharmacy in the heading capsule
+- Each pharmacy page shows a drawn street map of that pharmacy's neighbourhood in the heading. The roads are placed from a real map (OpenStreetMap, credited on the map), and tapping it opens directions
+- Refill puts the two phone numbers in the heading as its main action. Prescribers puts phone and fax first, before the list
 
 ## Motion
 The home page words and photo fade in once. Icons lift slightly on hover. Tap-to-open rows ease open, and buttons dip slightly when pressed. All motion is off when the visitor asks for less.
