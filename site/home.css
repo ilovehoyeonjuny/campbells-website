@@ -185,3 +185,11 @@
 @media (min-width:60em){.x-d .loc{padding-top:8rem}.xd-more{margin-top:1.5rem}}
 .xd-lead b{font-size:min(3rem,7.4vw);overflow-wrap:normal}
 @media (min-width:60em){.xd-lead b{font-size:min(3rem,3.4vw)}}
+
+/* "What is compounding?" opens on tap, so it only takes space when wanted */
+.xd-what{margin-top:-1.5rem;padding:0 0 1.75rem}
+.xd-what details{border:1px solid rgba(0,52,73,.14);border-radius:1.25rem;background:#fff}
+.xd-what summary{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:3.5rem;padding:.75rem 1rem .75rem 1.25rem;color:var(--ink);font:600 var(--t-lede)/1.25 var(--display)}
+.xd-what p{max-width:34em;padding:0 1.25rem 1.25rem;color:var(--slate)}
+.xd-what p a{color:var(--ink);font-weight:600;white-space:nowrap}
+@media (min-width:60em){.xd-what{margin-top:-2.75rem;padding-bottom:2.5rem}.xd-what details{max-width:40rem}}
