@@ -171,3 +171,7 @@
 
 .xd-meet{justify-self:start}
 @media (min-width:60em){.xd-people .xd-meet{grid-column:2;margin-top:0}.xd-people .wrap{row-gap:2.5rem}}
+
+/* The hero uses Campbell's own team photo. It is small, so it is softened and darkened behind the words. */
+.xd-hero-bg{object-position:50% 35%;filter:blur(3px) saturate(.9);transform:scale(1.04)}
+.xd-hero-card::after{background:linear-gradient(to bottom,rgba(0,46,64,.72),rgba(0,46,64,.62) 45%,rgba(0,34,48,.86))}
