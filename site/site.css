@@ -898,3 +898,6 @@ body:not(.x-d) .callcard,body:not(.x-d) .ask-card{background:#fff;box-shadow:0 0
 /* Headings in Barlow: slightly tighter, and the logo-style names keep their weight */
 h1,h2,h3,h4{letter-spacing:-.02em}
 .sx-say .big,.sx-band h2,.sx-words b,.sx-path h2{letter-spacing:-.025em}
+
+/* Photo whose subject sits at the bottom edge: keep the bottom in view */
+.page-art.is-photo.is-low img{object-position:50% 100%}
