@@ -1,5 +1,5 @@
 
-@font-face{font-family:"Fraunces";font-style:normal;font-weight:400 600;font-display:swap;src:url(/fonts/fraunces.woff2) format("woff2")}
+@font-face{font-family:"DM Serif Display";font-style:normal;font-weight:400 600;font-display:swap;src:url(/fonts/dm-serif-display.woff2) format("woff2")}
 @font-face{font-family:"Barlow";font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/barlow-400.woff2) format("woff2")}
 @font-face{font-family:"Barlow";font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/barlow-500.woff2) format("woff2")}
 @font-face{font-family:"Barlow";font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/barlow-600.woff2) format("woff2")}
@@ -16,7 +16,7 @@
   --signal:#f9114a;   /* the plus sign */
   
   --text:#0f4054; --rule:#c4d5da; --paper:#fff;
-  --display:"Fraunces",Georgia,"Times New Roman",serif;
+  --display:"DM Serif Display",Georgia,"Times New Roman",serif;
   --body:"Barlow","Helvetica Neue",Arial,sans-serif;
   /* Layout: logo tab over an aqua strip and a dark navigation bar, as on the current site.
      One bold piece, the label in the hero. Everything else is ruled and quiet. */
@@ -882,3 +882,17 @@ body:not(.x-d) .callcard,body:not(.x-d) .ask-card{background:#fff;box-shadow:0 0
 .top-refill,.top-menu summary{min-height:2.75rem}
 .top-phones a{min-height:2.75rem}
 .loc-item h3 a{display:inline-block;padding-block:.25rem}
+/* Who does what: two panels side by side (Women's and Men's health) */
+.sx-duo{padding:3rem 0 0}
+.sx-duo-grid{display:grid;gap:.75rem}
+.sx-duo-grid>div{padding:1.75rem 1.5rem 1.25rem;border-radius:1.5rem;background:#fff;box-shadow:0 0 0 1px rgba(0,52,73,.08)}
+.sx-duo-grid>.is-we{background:var(--aqua);box-shadow:none}
+.sx-duo h2{color:var(--slate);font:500 1.125rem/1.3 var(--body,inherit);letter-spacing:0}
+.sx-duo ul{margin-top:.75rem}
+.sx-duo li{padding:1rem 0 1.125rem;border-top:1px solid rgba(0,52,73,.14);color:var(--ink);font:500 clamp(1.375rem,5.6vw,1.875rem)/1.15 var(--display);letter-spacing:-.015em;overflow-wrap:normal}
+.sx-duo .sx-link{margin-top:1.25rem}
+@media (min-width:48em){.sx-duo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem}}
+@media (min-width:60em){.sx-duo{padding-top:5rem}.sx-duo-grid>div{padding:2.5rem 2.5rem 1.75rem;border-radius:2rem}}
+.sx-chipnote{max-width:30em;margin-top:1.25rem;color:var(--slate);line-height:1.5}
+.sx-chips .sx-link{margin-top:1rem}
+.sx-chipnote b{color:var(--ink);font-weight:600}
