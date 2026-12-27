@@ -893,3 +893,5 @@ body:not(.x-d) .callcard,body:not(.x-d) .ask-card{background:#fff;box-shadow:0 0
 .sx-duo .sx-link{margin-top:1.25rem}
 @media (min-width:48em){.sx-duo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem}}
 @media (min-width:60em){.sx-duo{padding-top:5rem}.sx-duo-grid>div{padding:2.5rem 2.5rem 1.75rem;border-radius:2rem}}
+.sx-chipnote{max-width:30em;margin-top:1.25rem;color:var(--slate);line-height:1.5}
+.sx-chips .sx-link{margin-top:1rem}
