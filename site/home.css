@@ -175,3 +175,5 @@
 /* The hero uses Campbell's own team photo. It is small, so it is softened and darkened behind the words. */
 .xd-hero-bg{object-position:50% 35%;filter:blur(3px) saturate(.9);transform:scale(1.04)}
 .xd-hero-card::after{background:linear-gradient(to bottom,rgba(0,46,64,.72),rgba(0,46,64,.62) 45%,rgba(0,34,48,.86))}
+/* Tablets: the four photo cards sit in one row instead of a tall two-by-two block */
+@media (min-width:48em) and (max-width:59.99em){.xd-who ul{grid-template-columns:repeat(4,minmax(0,1fr))}.xd-who a{border-radius:1.25rem}.xd-cap{left:.875rem;right:.875rem;bottom:.875rem}.xd-cap b{font-size:1.125rem}.xd-cap span{display:none}.xd-who .xd-go{width:2rem;height:2rem;top:.625rem;right:.625rem}}
