@@ -791,3 +791,8 @@ body:not(.x-d) .callcard,body:not(.x-d) .ask-card{background:#fff;box-shadow:0 0
   .page-art.is-photo{inset:0 0 0 36%}
   .page-head:has(.is-photo)::after{background:linear-gradient(90deg,var(--ink) 36%,rgba(0,52,73,.72) 52%,rgba(0,52,73,.18) 78%,rgba(0,52,73,.08))}
 }
+/* Customized medicine: the three steps, moved here from the home page */
+.how.is-one .wrap{grid-template-columns:minmax(0,46rem)}
+.how-intro{max-width:34em;margin-top:.75rem;color:var(--slate)}
+.how.is-one .steps{margin-top:1.5rem}
+#how,#questions,#new{scroll-margin-top:5rem}
