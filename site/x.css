@@ -285,3 +285,7 @@
   .xd-people .x-face{border-radius:2rem}
   .x-d .faq{padding-top:8rem}
 }
+/* Very large text: keep card names on whole words */
+.xd-cap b{font-size:min(5.4vw,2rem);overflow-wrap:normal}
+.xd-help b{font-size:min(var(--t-h3),7vw);overflow-wrap:normal}
+@media (min-width:60em){.xd-cap b{font-size:min(2.1vw,2rem)}.xd-help b{font-size:min(var(--t-h3),2.3vw)}}
