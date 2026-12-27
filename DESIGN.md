@@ -12,7 +12,7 @@ A calm, trustworthy family pharmacy for older patients, parents, pet owners and 
 - Text `#0f4054` on white. Rules `#c4d5da`
 
 ## Type
-- Headings: Fraunces 500, soft optical setting, tight tracking
+- Headings: DM Serif Display (one weight), tight tracking
 - Body: Barlow 400, 500 and 600, never below 15px
 
 ## Shape
