@@ -13,7 +13,7 @@ A calm, trustworthy family pharmacy for older patients, parents, pet owners and 
 
 ## Type
 - Headings: Barlow 600 (same family as body text), tight tracking
-- Body: Barlow 400, 500 and 600, never below 15px
+- Body: Barlow 400, 500 and 600, never below 15px (small text is 16px on phones)
 
 ## Shape
 One shape, the capsule from the logo badge: buttons, cards, photos and icon panels. Thin rules separate everything else.
@@ -22,10 +22,14 @@ One shape, the capsule from the logo badge: buttons, cards, photos and icon pane
 - A plus opens something in place. An arrow goes to another page.
 - Icons are line drawings, 2px strokes, aqua fill
 - Every page ends with phone numbers. Phones also get the fixed bar: Refill, Sugar Land, Kirby
-- Keyboard focus is a 3px outline. Buttons are at least 40px tall
+- Keyboard focus is a 3px outline. Buttons and links you tap are at least 44px tall
+- Service pages: short notes sit on open ruled rows (title on the left, text on the right on wide screens), not in boxes. "More services" is one aligned grid on every page
+- Heading photos are calm scenery or the thing itself. No faces next to a condition, and nothing that assumes a visitor's hobby, gender or family
+- Each pharmacy page shows a drawn street map of that pharmacy's neighbourhood in the heading. The roads are placed from a real map (OpenStreetMap, credited on the map), and tapping it opens directions
+- Refill puts the two phone numbers in the heading as its main action. Prescribers puts phone and fax first, before the list
 
 ## Motion
-The home page words and photo fade in once. Icons lift slightly on hover. All motion is off when the visitor asks for less.
+The home page words and photo fade in once. Icons lift slightly on hover. Tap-to-open rows ease open, and buttons dip slightly when pressed. All motion is off when the visitor asks for less.
 
 ## Do
 - Say "with a prescription" and "ask your doctor" next to anything medical

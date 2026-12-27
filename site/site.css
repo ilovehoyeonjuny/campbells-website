@@ -901,3 +901,129 @@ h1,h2,h3,h4{letter-spacing:-.02em}
 
 /* Photo whose subject sits at the bottom edge: keep the bottom in view */
 .page-art.is-photo.is-low img{object-position:50% 100%}
+
+/* ================= Polish pass ================= */
+/* Type floor on phones: nothing under 15px, small text 16px */
+:root{--t-small:1rem}
+@media (min-width:60em){:root{--t-small:1.0625rem}}
+@media (max-width:59.99em){.top-strip{font-size:.9375rem}}
+@media (max-width:22.49em){.top-strip{font-size:min(.9375rem,4.15vw)}}
+p{text-wrap:pretty}
+/* Pressed state on every button */
+.btn:active,.xd-btn:active,.sx-call:active,.top-refill:active,.quick a:active,.sx-more a:active,.svc-grid a:active{transform:translateY(1px) scale(.985)}
+/* Pharmacy name links: a full-size tap area */
+.loc-item h3 a{padding-block:.5rem}
+/* Section headings on inner pages share one size */
+.inner main .forms h2,.inner main .faq h2{font-size:var(--t-h3)}
+.inner main .faq h2{margin-bottom:.5rem}
+
+/* Tap-to-open rows: the answer eases in (and the row grows smoothly where the browser can) */
+@keyframes ease-in-answer{from{opacity:0;transform:translateY(-.25rem)}to{opacity:1;transform:none}}
+.faq-list details[open]>:not(summary),.sx-fine details[open]>:not(summary),.xd-term details[open]>:not(summary){animation:ease-in-answer .28s ease both}
+@supports (interpolate-size:allow-keywords){
+  .faq-list details,.sx-fine details,.xd-term details{interpolate-size:allow-keywords}
+  .faq-list details::details-content,.sx-fine details::details-content,.xd-term details::details-content{block-size:0;overflow:clip;transition:block-size .3s ease,content-visibility .3s allow-discrete}
+  .faq-list details[open]::details-content,.sx-fine details[open]::details-content,.xd-term details[open]::details-content{block-size:auto}
+}
+
+/* Service pages: "More services" is one tidy grid, the same on every page */
+.sx-more ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+.sx-more a{display:flex;min-height:3.5rem;padding:.5rem 1rem;border-radius:1rem;background:#eaf6f8;font-weight:600;line-height:1.15;box-shadow:none}
+.sx-more a:hover{background:var(--aqua)}
+@media (max-width:21.25em){.sx-more ul{grid-template-columns:1fr}}
+@media (min-width:48em){.sx-more ul{grid-template-columns:repeat(4,minmax(0,1fr));gap:.75rem}.sx-more a{padding-inline:1.5rem;border-radius:99rem}}
+
+/* Service pages: short notes sit on open ruled rows, not in boxes */
+.sx-cards ul,.sx-cards ul.n2{display:block;border-bottom:1px solid rgba(0,52,73,.16)}
+.sx-cards li{padding:1.625rem 0 1.875rem;border-top:1px solid rgba(0,52,73,.16);border-radius:0;background:none;box-shadow:none}
+.sx-cards h2{font-size:clamp(1.625rem,6.2vw,2.25rem);line-height:1.08}
+.sx-cards p{max-width:32em;font-size:1.125rem}
+@media (min-width:60em){
+  .sx-cards li{display:grid;grid-template-columns:minmax(0,24rem) minmax(0,1fr);gap:3rem;align-items:baseline;padding:2.25rem 0 2.5rem}
+  .sx-cards p{margin-top:0;font-size:1.25rem}
+}
+/* Service pages: big words keep their note close */
+.sx-words li>span{font-size:1.1875rem}
+@media (min-width:60em){
+  .sx-words>.wrap>ul:first-of-type li{grid-template-columns:minmax(0,36rem) minmax(0,1fr);gap:3rem}
+  .sx-words b{font-size:clamp(3rem,5.4vw,4.5rem)}
+  .sx-words li>span{font-size:1.375rem;color:var(--ink)}
+}
+.sx-words+.say{margin-top:3.5rem}
+@media (min-width:60em){.sx-words+.say{margin-top:6rem}}
+/* Service pages: on wide screens the call band puts the numbers beside the line */
+@media (min-width:60em){
+  .sx-band{padding:4.25rem 0 4.5rem}
+  .sx-band .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 4rem}
+  .sx-band h2,.sx-band p{grid-column:1}
+  .sx-band h2{font-size:clamp(2.5rem,4.2vw,3.5rem)}
+  .sx-bandcalls{grid-column:2;grid-row:1/span 2;margin-top:0}
+}
+
+/* Customized medicine: heading on the left, the three steps on the right */
+@media (min-width:60em){
+  .how.is-one .wrap{grid-template-columns:minmax(0,1fr)}
+  .how.is-one .wrap>div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0 5rem;align-items:start}
+  .how.is-one h2,.how.is-one .how-intro{grid-column:1}
+  .how.is-one .how-intro{font-size:var(--t-lede);line-height:1.45}
+  .how.is-one .steps{grid-column:2;grid-row:1/span 3;margin-top:0}
+}
+
+/* Pharmacy pages: a drawn street map of that pharmacy's neighbourhood in the heading. Tapping it opens directions. */
+.page-photo.is-map{display:block;overflow:hidden;height:auto;aspect-ratio:330/203;border-radius:1.5rem;background:#e3f2f4}
+.page-photo.is-map svg{display:block;width:100%;height:100%}
+.is-map .rd{fill:none;stroke:#fff;stroke-linecap:round;stroke-linejoin:round}
+.is-map .fwy{fill:none;stroke:#a3d5dc}
+.is-map text{font-family:var(--body)}
+.is-map .rn{fill:var(--slate);font-size:23px;font-weight:500}
+.is-map .pl{fill:var(--ink);font-size:25px;font-weight:600}
+.is-map .sh{fill:var(--ink)}
+.is-map .sh-t{fill:#fff;font-size:22px;font-weight:600}
+.is-map .tag{fill:var(--ink)}
+.is-map .tag-t{fill:#fff;font-size:27px;font-weight:600}
+.is-map .cr{fill:var(--slate);font-size:15px;font-weight:500}
+.page-photo.is-map{transition:box-shadow .2s}
+.page-photo.is-map:hover{box-shadow:0 0 0 3px var(--mint)}
+@media (max-width:59.99em){.page-photo.is-map{width:min(100%,26rem)}}
+/* Phone menu: the two phone numbers get full-size tap areas */
+.top-menu-panel p a{display:inline-block;padding-block:.75rem}
+.top-menu-panel p{margin-top:.625rem;line-height:1.2}
+
+/* Refill: the two phone numbers are the heading's main action */
+.head-calls{display:grid;gap:.75rem;align-content:center}
+.head-call{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.125rem 1rem;min-height:5.25rem;padding:1rem 1.25rem 1.125rem 1.5rem;border-radius:1.5rem;background:#fff;color:var(--ink);text-decoration:none;transition:background-color .2s}
+.head-call span{grid-column:1;color:var(--slate);font-size:var(--t-small);line-height:1.2}
+.head-call b{grid-column:1;font:600 clamp(1.625rem,7.6vw,2.25rem)/1.1 var(--display);letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.head-call svg{grid-column:2;grid-row:1/span 2;width:2.75rem;height:2.75rem;stroke-width:1.2}
+.head-call:hover{background:var(--mint);color:var(--ink)}
+.head-call:active{transform:translateY(1px) scale(.985)}
+@media (min-width:60em){.head-call{padding:1.25rem 1.5rem 1.375rem 1.75rem}.head-call b{font-size:2.5rem}}
+/* Refill: the three steps run across on wide screens */
+.how.is-row .wrap{grid-template-columns:minmax(0,1fr);gap:0}
+@media (min-width:60em){
+  .how.is-row .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 3.5rem;margin-top:1.5rem;border-bottom:0}
+  .how.is-row .steps li{display:block;padding:1.75rem 0 0}
+  .how.is-row .steps li::before{display:block;margin-bottom:1.5rem}
+  .how.is-row .steps p{max-width:20em}
+}
+.sx-cards.is-tight{padding:0 0 4.5rem}
+@media (min-width:60em){.sx-cards.is-tight{padding:0 0 7rem}}
+/* Prescribers: phone and fax first, then the list, then the signup with its form beside the words */
+.inner main .find h2,.inner main .signup h2,.inner main .reach h2{font-size:var(--t-h3)}
+.reach-head p{max-width:34em;margin-top:.75rem;color:var(--slate)}
+.reach-list{margin-top:1.5rem;border-bottom:1px solid var(--rule)}
+.reach-list li{display:grid;gap:.125rem;padding:1.25rem 0 1.375rem;border-top:1px solid var(--rule)}
+.reach-list b{color:var(--ink);font:600 var(--t-h4)/1.2 var(--display);letter-spacing:-.012em}
+.reach-list .loc-tel{margin-top:.25rem;font-size:var(--t-h3)}
+.reach-list .loc-tel svg{width:2.25rem;height:2.25rem}
+.reach-list span{color:var(--ink);font-size:var(--t-body);font-weight:500;font-variant-numeric:tabular-nums}
+@media (min-width:48em){
+  .reach-list li{grid-template-columns:minmax(0,1fr) auto minmax(0,15rem);align-items:center;gap:2rem;padding:1.5rem 0 1.625rem}
+  .reach-list .loc-tel{margin-top:0}
+  .reach-list span{text-align:right}
+}
+.signup-intro .lede{margin-top:1rem}
+@media (min-width:60em){
+  .signup .wrap{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:5rem;align-items:start}
+  .signup form{margin-top:0}
+}
