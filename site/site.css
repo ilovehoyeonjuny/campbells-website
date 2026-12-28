@@ -1027,3 +1027,18 @@ p{text-wrap:pretty}
   .signup .wrap{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:5rem;align-items:start}
   .signup form{margin-top:0}
 }
+
+/* Service pages on wide screens: tighter spacing, and the three steps sit side by side under their big numbers */
+@media (min-width:60em){
+  .sx-say{padding-top:4rem}
+  .sx-band{margin-top:4rem;padding:3.25rem 0 3.5rem}
+  .sx-fine{padding-top:3.5rem}.sx-more{padding:3.5rem 0 5rem}
+  .sx-path{padding-top:2.75rem}
+  .sx-path ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 3.5rem;border-top:1px solid rgba(0,52,73,.16)}
+  .sx-path li{display:block;padding:2rem 0 0;border-top:0}
+  .sx-path li::before{display:block;width:auto;margin-bottom:1.5rem;font-size:8rem}
+  .sx-path h2{font-size:2rem;line-height:1.1}
+  .sx-path p{max-width:20em}
+  /* The logo sits inside the header instead of hanging over the heading photo */
+  .top-logo{width:10rem;padding:.5rem .875rem;border-radius:0;box-shadow:none}
+}
