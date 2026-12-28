@@ -21,7 +21,7 @@ One shape, the capsule from the logo badge: buttons, cards, photos and icon pane
 ## Components
 - A plus opens something in place. An arrow goes to another page.
 - Icons are line drawings, 2px strokes, aqua fill
-- Every page ends with phone numbers. Phones also get the fixed bar: Refill, Sugar Land, Kirby
+- Every page ends with phone numbers. Service pages don't repeat them in the heading photo. Phones also get the fixed bar: Refill, Sugar Land, Kirby
 - Keyboard focus is a 3px outline. Buttons and links you tap are at least 44px tall
 - Service pages: short notes sit on open ruled rows (title on the left, text on the right on wide screens), not in boxes. "More services" is one aligned grid on every page
 - Heading photos are calm scenery or the thing itself. No faces next to a condition, and nothing that assumes a visitor's hobby, gender or family
@@ -36,6 +36,7 @@ The home page words and photo fade in once. Icons lift slightly on hover. Tap-to
 - Keep the FDA line on every medicine page
 - Put useful sentences on the page, not behind a tap
 - Show real, clear photos of the team. The team photo is small, so don't stretch it past about 700px wide on a computer
+- The home page heading photo is a stock photo of compounding jars on a shelf (no people, no brands), edge to edge with a light tint. The team photo has its own card lower on the home page. Swap the stock photo for Campbell's own shelves when they send one
 - Show today's hours at the top on every screen size
 
 ## Don't

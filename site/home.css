@@ -163,9 +163,13 @@
 .xd-meet{justify-self:start}
 @media (min-width:60em){.xd-people .xd-meet{grid-column:2;margin-top:0}.xd-people .wrap{row-gap:2.5rem}}
 
-/* The hero uses Campbell's own team photo. It is small, so it is softened and darkened behind the words. */
-.xd-hero-bg{object-position:50% 35%;filter:blur(3px) saturate(.9);transform:scale(1.04)}
-.xd-hero-card::after{background:linear-gradient(to bottom,rgba(0,46,64,.72),rgba(0,46,64,.62) 45%,rgba(0,34,48,.86))}
+/* The hero is a stock photo of compounding jars on a shelf, edge to edge, lightly tinted so it stays bright. Swap it for Campbell's own shelves when they send a photo. */
+.xd-hero{padding:0 0 3rem}
+.xd-hero-card{border-radius:0}
+.xd-hero-bg{object-position:50% 50%;transform:scale(1.32);transform-origin:50% 44%}
+.xd-hero-card::after{background:radial-gradient(ellipse 62% 70% at 50% 55%,rgba(0,52,73,.62),rgba(0,52,73,.34) 70%,rgba(0,52,73,.24))}
+.xd-hero h1,.xd-hero .lede{text-shadow:0 .125rem 1.25rem rgba(0,36,51,.55)}
+@media (min-width:60em){.xd-hero{padding:0 0 5rem}.xd-hero-card{border-radius:0}}
 /* Tablets: the four photo cards sit in one row instead of a tall two-by-two block */
 @media (min-width:48em) and (max-width:59.99em){.xd-who ul{grid-template-columns:repeat(4,minmax(0,1fr))}.xd-who a{border-radius:1.25rem}.xd-cap{left:.875rem;right:.875rem;bottom:.875rem}.xd-cap b{font-size:1.125rem}.xd-cap span{display:none}.xd-who .xd-go{width:2rem;height:2rem;top:.625rem;right:.625rem}}
 /* Simple home: quiet new-patient link in the hero, two closing links under the locations */
@@ -184,3 +188,25 @@
 .xd-term p{max-width:34em;padding:0 1.25rem 1.25rem;color:var(--slate)}
 .xd-term p a{color:var(--ink);font-weight:600;white-space:nowrap}
 @media (min-width:60em){.xd-term{margin-top:-2.75rem;padding-bottom:2.5rem}.xd-term summary{padding:.875rem 1.25rem .875rem 1.75rem}.xd-term p{padding:0 1.75rem 1.5rem}}
+
+/* The two question headings are real headings, and the "need help with" cards are dark so the page isn't one run of white boxes */
+.xd-label{color:var(--ink);font:600 clamp(1.75rem,3.4vw,2.5rem)/1.1 var(--display);letter-spacing:-.02em}
+.xd-help li a{background:var(--ink);color:#fff;box-shadow:none}
+.xd-help li a>span:not(.xd-go){color:var(--aqua)}
+.xd-help li .xd-go{background:var(--mint);color:var(--ink)}
+/* Campbell's own team photo, shown small enough to stay sharp */
+.x-d .loc{padding-bottom:2.5rem}
+.xd-team{padding:0 0 4rem;background:#f6fafb}
+.xd-team-card{display:grid;gap:1.5rem;padding:1.75rem 1.25rem 1.25rem;border-radius:1.5rem;background:var(--ink);color:#fff}
+.xd-team-card h2{color:#fff;font-size:var(--t-h3);line-height:1.12;letter-spacing:-.015em}
+.xd-team-card .xd-btn{margin-top:1.25rem}
+.xd-team-card img{display:block;width:100%;height:auto;border-radius:1rem}
+.xd-team-card>div{padding:0 .5rem}
+.xd-team :focus-visible{outline-color:#fff}
+@media (min-width:60em){
+  .x-d .loc{padding-bottom:3.5rem}
+  .xd-team{padding-bottom:7rem}
+  .xd-team-card{grid-template-columns:minmax(0,1fr) min(43rem,58%);align-items:center;gap:3rem;padding:2rem 2rem 2rem 3.5rem;border-radius:2rem}
+  .xd-team-card img{border-radius:1.25rem}
+  .xd-team-card>div{padding:0}
+}
