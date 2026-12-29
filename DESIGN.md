@@ -32,7 +32,7 @@ One shape, the capsule from the logo badge: buttons, cards, photos and icon pane
 - Refill puts the two phone numbers in the heading as its main action. Prescribers puts phone and fax first, before the list
 
 ## Motion
-The home page words and photo fade in once. Icons lift slightly on hover. Tap-to-open rows ease open, and buttons dip slightly when pressed. All motion is off when the visitor asks for less.
+The home page words and photo fade in once, and the photo drifts very slightly larger over the first seconds, then stays still. On the home page the photo cards and the "need help with" rows rise in once as you scroll to them, a moment apart, and each row's green edge draws down. Nothing follows the scroll, loops or plays twice. Icons lift slightly on hover. Tap-to-open rows ease open, and buttons dip slightly when pressed. All motion is off when the visitor asks for less.
 
 ## Do
 - Say "with a prescription" and "ask your doctor" next to anything medical

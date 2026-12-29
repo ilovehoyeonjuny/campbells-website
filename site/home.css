@@ -288,3 +288,13 @@
   .loc-hours{padding:2.5rem 2.5rem 2.75rem;border-radius:2rem}
 }
 @media (min-width:76em){.x-d .loc .loc-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.loc-hours{grid-column:auto}.x-d .loc-item,.loc-hours{padding:2.25rem 2rem 2.5rem}}
+
+/* Gentle motion: the hero photo drifts in once, each section rises in once as you reach it, and each row's green edge draws in. site.js adds .rv only when motion is allowed, so nothing is ever hidden without it */
+.xd-hero-bg{animation:hero-drift 18s ease-out both}
+@keyframes hero-drift{from{transform:scale(1)}to{transform:scale(1.045)}}
+.xd-help li a{padding-left:1.75rem;border-left:0;background:linear-gradient(var(--leaf),var(--leaf)) left top/.5rem 100% no-repeat #fff}
+@media (min-width:60em){.xd-help li a{padding-left:2.25rem}}
+.rv{opacity:0;transform:translateY(1.25rem)}
+.rv.in{opacity:1;transform:none;transition:opacity .8s ease var(--d,0s),transform .8s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+.xd-help .rv a{background-size:.5rem 0}
+.xd-help .rv.in a{background-size:.5rem 100%;transition:background-size .7s cubic-bezier(.2,.7,.2,1) calc(var(--d,0s) + .35s)}
