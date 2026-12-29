@@ -68,4 +68,13 @@ function quick(doc){
   if(bar&&actions&&'IntersectionObserver' in window){ quickObs=new IntersectionObserver(function(en){ var e=en[0]; bar.classList.toggle('is-on',!e.isIntersecting&&e.boundingClientRect.top<0); }); quickObs.observe(actions); }
 }
 
-document.documentElement.classList.add('js'); campbellsMenus(document); campbellsUI(document); quick(document);
+/* Home page: sections rise in once as you scroll to them. Skipped when the visitor asks for less motion, and for anything already on screen */
+function reveal(doc){
+  if(!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var els=doc.querySelectorAll('.xd-who .xd-label,.xd-who li,.xd-help .xd-label,.xd-help li');
+  if(!els.length) return;
+  var io=new IntersectionObserver(function(en){ var n=0; en.forEach(function(e){ if(!e.isIntersecting) return; e.target.style.setProperty('--d',(n++*0.12)+'s'); e.target.classList.add('in'); io.unobserve(e.target); }); },{rootMargin:'0px 0px -8% 0px'});
+  Array.prototype.forEach.call(els,function(el){ if(el.getBoundingClientRect().top<window.innerHeight) return; el.classList.add('rv'); io.observe(el); });
+}
+
+document.documentElement.classList.add('js'); campbellsMenus(document); campbellsUI(document); quick(document); reveal(document);
