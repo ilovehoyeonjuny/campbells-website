@@ -8,7 +8,7 @@ Two quiet colors and one loud one, all from the logo (decided Jan 1 2027; it was
 
 - Quiet 1, ink `#053a6d`: headings, header bar, footer, dark bands, normal buttons. It is the logo blue `#054886`, a touch darker so the green on it stays readable
 - Quiet 2, pale blue `#edf3fa`: section backgrounds and cards. Helpers in the same family: `#dbe8f5` (top strip, icon fills, hovers, quiet words on ink), `#f6f9fd` (page behind white cards), slate `#3d6288` (secondary text, active tab)
-- Loud, logo green `#28ba4c`: **only** the Refill button and the second line of the home page headline. Words on it are `#04203c`
+- Loud, logo green `#28ba4c`: **only** the Refill buttons (top bar, home page, and the bar at the bottom on phones) and the second line of the home page headline. Words on it are `#04203c`
 - Text `#16395c` on white. Rules `#c5d4e4`. Keyboard focus is the exact logo blue `#054886`
 
 If something new needs to stand out, make it white on ink or ink on white. Don't give it the green, or Refill stops standing out. White on the green is too faint to read (2.6), so never use it. In `site.css` the colors are named by their job: `--ink`, `--pale`, `--loud`, `--on-loud`. The old class names `btn-mint` and `is-mint` now mean "the green button".
