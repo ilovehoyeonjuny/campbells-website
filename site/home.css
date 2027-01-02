@@ -2,35 +2,35 @@
 .x-face{display:block;object-fit:cover;background:var(--aqua)}
 .x-face-blank{display:grid;place-items:center;color:var(--ink);font:600 2.25rem/1 var(--display)}
 /* ---------- D. Quiet: few elements, big photo cards, generous space ---------- */
-.x-d{background:#f6fafb}
-.x-d .faq,.x-d .loc{background:#f6fafb}
+.x-d{background:var(--wash)}
+.x-d .faq,.x-d .loc{background:var(--wash)}
 .xd-go{display:grid;place-items:center;flex:none;width:2.5rem;height:2.5rem;border-radius:50%;background:#fff;color:var(--ink);transition:transform .25s,background-color .2s}
 .xd-go svg{width:1.5rem;height:1.5rem;stroke-width:1.75}
 .xd-btn{display:inline-flex;align-items:center;gap:1rem;min-height:3.75rem;padding:.5rem .625rem .5rem 1.75rem;border-radius:999px;background:var(--ink);color:#fff;font:600 var(--t-btn)/1.1 var(--body);text-decoration:none;transition:background-color .2s}
 .xd-btn:hover{background:var(--slate);color:#fff}
-.xd-btn:hover .xd-go,.xd-who a:hover .xd-go,.xd-help li a:hover .xd-go{transform:translateX(.25rem);background:var(--mint)}
+.xd-btn:hover .xd-go,.xd-who a:hover .xd-go,.xd-help li a:hover .xd-go{transform:translateX(.25rem);background:var(--aqua)}
 .xd-btn.is-line{background:transparent;box-shadow:inset 0 0 0 1.5px var(--ink);color:var(--ink)}
 .xd-btn.is-line .xd-go{background:var(--ink);color:#fff}
-.xd-btn.is-line:hover .xd-go{background:var(--mint);color:var(--ink)}
+.xd-btn.is-line:hover .xd-go{background:var(--aqua);color:var(--ink)}
 .xd-label{color:var(--slate);font:500 var(--t-lede)/1.3 var(--body);font-variation-settings:normal;letter-spacing:0}
 .xd-hero{padding:.625rem .625rem 3rem}
 .xd-hero-card{position:relative;display:grid;place-items:center;min-height:35rem;overflow:hidden;border-radius:1.5rem;background:var(--ink);color:#fff;text-align:center}
 .xd-hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 30%}
-.xd-hero-card::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,46,64,.5),rgba(0,46,64,.38) 45%,rgba(0,34,48,.8))}
+.xd-hero-card::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(4,50,95,.5),rgba(4,50,95,.38) 45%,rgba(4,32,60,.8))}
 .xd-hero-text{position:relative;z-index:1;width:min(100% - 2.5rem,56rem);padding:3rem 0}
 .xd-hero .hero-mark{width:min(62vw,14rem);margin-inline:auto!important}
-.xd-hero h1{margin-top:1.5rem;color:#fff;font-size:clamp(3rem,12.5vw,7.5rem);font-variation-settings:"opsz" 144,"SOFT" 100;line-height:.94;letter-spacing:-.035em;text-shadow:0 .25rem 2rem rgba(0,24,36,.55)}
+.xd-hero h1{margin-top:1.5rem;color:#fff;font-size:clamp(3rem,12.5vw,7.5rem);font-variation-settings:"opsz" 144,"SOFT" 100;line-height:.94;letter-spacing:-.035em;text-shadow:0 .25rem 2rem rgba(4,32,60,.55)}
 .xd-hero .lede{max-width:21em;margin:1.5rem auto 0;color:#fff}
 .xd-hero .xd-btn{margin-top:2rem}
 .xd-btn.is-light{background:#fff;color:var(--ink)}
 .xd-btn.is-light .xd-go{background:var(--ink);color:#fff}
-.xd-btn.is-light:hover{background:var(--mint);color:var(--ink)}
+.xd-btn.is-light:hover{background:var(--aqua);color:var(--ink)}
 .xd-btn.is-light:hover .xd-go{background:var(--ink);color:#fff}
 .xd-hero :focus-visible{outline-color:#fff}
 .xd-who ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin-top:1.25rem}
 .xd-who a{position:relative;display:block;overflow:hidden;border-radius:1.5rem;background:var(--aqua);color:#fff;text-decoration:none;aspect-ratio:3/4}
 .xd-who img{width:100%;height:100%;object-fit:cover;filter:saturate(.9);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-.xd-who a::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(to top,rgba(0,36,51,.82),rgba(0,36,51,0))}
+.xd-who a::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(to top,rgba(4,32,60,.82),rgba(4,32,60,0))}
 .xd-cap{position:absolute;z-index:1;left:1rem;right:1rem;bottom:1rem}
 .xd-cap b{display:block;font:600 clamp(1.25rem,5vw,2rem)/1.05 var(--display);letter-spacing:-.015em}
 .xd-cap span{display:none;margin-top:.375rem;font-size:var(--t-small);line-height:1.35}
@@ -38,7 +38,7 @@
 .xd-who a:hover img{transform:scale(1.04)}
 .xd-help{padding:3.5rem 0 0}
 .xd-help ul{display:grid;gap:.75rem;margin-top:1.25rem}
-.xd-help li a{position:relative;display:block;height:100%;padding:1.5rem 4.5rem 1.625rem 1.5rem;border-radius:1.5rem;background:#fff;color:var(--ink);text-decoration:none;box-shadow:0 0 0 1px rgba(0,52,73,.08)}
+.xd-help li a{position:relative;display:block;height:100%;padding:1.5rem 4.5rem 1.625rem 1.5rem;border-radius:1.5rem;background:#fff;color:var(--ink);text-decoration:none;box-shadow:0 0 0 1px rgba(5,58,109,.08)}
 .xd-help li b{display:block;font:600 var(--t-h3)/1.1 var(--display);letter-spacing:-.015em}
 .xd-help li a>span:not(.xd-go){display:block;margin-top:.5rem;color:var(--slate);font-size:var(--t-small);line-height:1.4}
 .xd-help li .xd-go{position:absolute;top:1.25rem;right:1.25rem;background:var(--aqua)}
@@ -88,16 +88,16 @@
 .xd-hero-text>:nth-child(2){animation-delay:.1s}
 .xd-hero-text>:nth-child(3){animation-delay:.18s}
 .xd-hero-text>:nth-child(4){animation-delay:.26s}
-.x-d .faq-list{margin-top:1.75rem;padding:.25rem 1.5rem;border:0;border-radius:1.5rem;background:#fff;box-shadow:0 0 0 1px rgba(0,52,73,.08)}
+.x-d .faq-list{margin-top:1.75rem;padding:.25rem 1.5rem;border:0;border-radius:1.5rem;background:#fff;box-shadow:0 0 0 1px rgba(5,58,109,.08)}
 .x-d .faq-list details:first-child{border-top:0}
 .x-d .loc{padding-bottom:5rem}
 .x-d .loc-grid{gap:.75rem}
-.x-d .loc-item,.x-d .loc-foot>div{padding:1.75rem 1.5rem 2rem;border:0;border-radius:1.5rem;background:#fff;box-shadow:0 0 0 1px rgba(0,52,73,.08)}
+.x-d .loc-item,.x-d .loc-foot>div{padding:1.75rem 1.5rem 2rem;border:0;border-radius:1.5rem;background:#fff;box-shadow:0 0 0 1px rgba(5,58,109,.08)}
 .x-d .loc-item~.loc-item{padding-top:1.75rem;border-top:0}
 .x-d .loc .wrap{gap:.75rem}
 .x-d .loc h2{margin-bottom:1rem}
 .x-d .loc-foot{gap:.75rem}
-.x-d .map{border:0;border-radius:1.5rem;box-shadow:0 0 0 1px rgba(0,52,73,.08)}
+.x-d .map{border:0;border-radius:1.5rem;box-shadow:0 0 0 1px rgba(5,58,109,.08)}
 .x-d .hours{border-top:0}
 @media (min-width:60em){
   .x-d .faq-list{padding:.5rem 2.5rem;border-radius:2rem}
@@ -114,22 +114,22 @@
 /* Everything the earlier home page offered, in the same cards */
 .xd-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:.75rem;margin-top:2rem}
 .xd-hero .xd-actions .xd-btn{margin-top:0}
-.xd-btn.is-ghost{padding:.5rem 1.75rem;background:rgba(0,40,56,.35);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.85);color:#fff}
+.xd-btn.is-ghost{padding:.5rem 1.75rem;background:rgba(4,32,60,.35);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.85);color:#fff}
 .xd-btn.is-ghost:hover{background:#fff;color:var(--ink)}
 .xd-lead{display:grid;gap:1.5rem;margin-top:.75rem;padding:1.75rem 1.5rem 2rem;border-radius:1.5rem;background:var(--ink);color:#fff;text-decoration:none}
 .xd-lead:hover{color:#fff}
 .xd-lead b{display:block;font:600 clamp(1.875rem,7vw,3rem)/1.05 var(--display);letter-spacing:-.02em}
 .xd-lead>span:first-child>span{display:block;max-width:24em;margin-top:.75rem;color:var(--aqua);line-height:1.5}
 .xd-lead .xd-btn{justify-self:start}
-.xd-lead:hover .xd-btn{background:var(--mint)}
+.xd-lead:hover .xd-btn{background:var(--aqua)}
 .xd-lead:focus-visible{outline-offset:.25rem}
 .xd-forms{padding:0 0 5rem}
 .xd-forms .lede{max-width:30em;margin-top:1.25rem}
 .xd-forms ul{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.75rem}
-.xd-forms li{padding:.625rem 1.25rem;border-radius:999px;background:#fff;box-shadow:0 0 0 1px rgba(0,52,73,.12);color:var(--ink);font-weight:500;font-size:var(--t-small)}
+.xd-forms li{padding:.625rem 1.25rem;border-radius:999px;background:#fff;box-shadow:0 0 0 1px rgba(5,58,109,.12);color:var(--ink);font-weight:500;font-size:var(--t-small)}
 .xd-opts{padding:0 0 5rem}
 .xd-opts .wrap{display:grid;gap:.75rem}
-.xd-opt{padding:1.75rem 1.5rem 2rem;border-radius:1.5rem;background:#fff;box-shadow:0 0 0 1px rgba(0,52,73,.08)}
+.xd-opt{padding:1.75rem 1.5rem 2rem;border-radius:1.5rem;background:#fff;box-shadow:0 0 0 1px rgba(5,58,109,.08)}
 .xd-opt h2{font-size:var(--t-h3);line-height:1.12;letter-spacing:-.015em}
 .xd-opt p{max-width:32em;margin-top:1rem}
 .xd-book{color:var(--ink);font-weight:600}
@@ -140,7 +140,7 @@
 .xd-people li p{margin-top:.5rem;font-size:var(--t-small);line-height:1.5}
 .xd-meet{margin-top:2rem}
 .xd-newp{padding:4.5rem 0 0}
-.xd-newp-card{display:grid;gap:2rem;padding:2rem 1.5rem 2.25rem;border-radius:1.5rem;background:var(--mint)}
+.xd-newp-card{display:grid;gap:2rem;padding:2rem 1.5rem 2.25rem;border-radius:1.5rem;background:var(--aqua)}
 .xd-newp-card .lede{margin-top:.75rem;color:var(--ink)}
 .xd-newp-card h3{font-size:var(--t-h3)}
 .xd-newp-card p{color:var(--ink)}
@@ -156,7 +156,7 @@
   .xd-people .wrap{align-items:start}
   .xd-newp{padding:8rem 0 0}
   .xd-newp-card{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:center;gap:4rem;padding:3.5rem 3.5rem 3.75rem;border-radius:2rem}
-  .xd-newp-card>div+div{padding-left:3rem;border-left:1px solid rgba(0,52,73,.3)}
+  .xd-newp-card>div+div{padding-left:3rem;border-left:1px solid rgba(5,58,109,.3)}
   .x-d .faq{padding-top:8rem}
 }
 
@@ -167,8 +167,8 @@
 .xd-hero{padding:0 0 3rem}
 .xd-hero-card{border-radius:0}
 .xd-hero-bg{object-position:50% 50%;transform:scale(1.32);transform-origin:50% 44%}
-.xd-hero-card::after{background:radial-gradient(ellipse 62% 70% at 50% 55%,rgba(0,52,73,.62),rgba(0,52,73,.34) 70%,rgba(0,52,73,.24))}
-.xd-hero h1,.xd-hero .lede{text-shadow:0 .125rem 1.25rem rgba(0,36,51,.55)}
+.xd-hero-card::after{background:radial-gradient(ellipse 62% 70% at 50% 55%,rgba(5,58,109,.62),rgba(5,58,109,.34) 70%,rgba(5,58,109,.24))}
+.xd-hero h1,.xd-hero .lede{text-shadow:0 .125rem 1.25rem rgba(4,32,60,.55)}
 @media (min-width:60em){.xd-hero{padding:0 0 5rem}.xd-hero-card{border-radius:0}}
 /* Tablets: the four photo cards sit in one row instead of a tall two-by-two block */
 @media (min-width:48em) and (max-width:59.99em){.xd-who ul{grid-template-columns:repeat(4,minmax(0,1fr))}.xd-who a{border-radius:1.25rem}.xd-cap{left:.875rem;right:.875rem;bottom:.875rem}.xd-cap b{font-size:1.125rem}.xd-cap span{display:none}.xd-who .xd-go{width:2rem;height:2rem;top:.625rem;right:.625rem}}
@@ -183,7 +183,7 @@
 
 /* "What is compounding?" opens on tap, so it only takes space when wanted */
 .xd-term{margin-top:-1.5rem;padding:0 0 1.75rem}
-.xd-term details{border:1px solid rgba(0,52,73,.14);border-radius:1.25rem;background:#fff}
+.xd-term details{border:1px solid rgba(5,58,109,.14);border-radius:1.25rem;background:#fff}
 .xd-term summary{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:3.5rem;padding:.75rem 1rem .75rem 1.25rem;color:var(--ink);font:600 var(--t-lede)/1.25 var(--display)}
 .xd-term p{max-width:34em;padding:0 1.25rem 1.25rem;color:var(--slate)}
 .xd-term p a{color:var(--ink);font-weight:600;white-space:nowrap}
@@ -193,10 +193,10 @@
 .xd-label{color:var(--ink);font:600 clamp(1.75rem,3.4vw,2.5rem)/1.1 var(--display);letter-spacing:-.02em}
 .xd-help li a{background:var(--ink);color:#fff;box-shadow:none}
 .xd-help li a>span:not(.xd-go){color:var(--aqua)}
-.xd-help li .xd-go{background:var(--mint);color:var(--ink)}
+.xd-help li .xd-go{background:var(--aqua);color:var(--ink)}
 /* Campbell's own team photo, shown small enough to stay sharp */
 .x-d .loc{padding-bottom:2.5rem}
-.xd-team{padding:0 0 4rem;background:#f6fafb}
+.xd-team{padding:0 0 4rem;background:var(--wash)}
 .xd-team-card{display:grid;gap:1.5rem;padding:1.75rem 1.25rem 1.25rem;border-radius:1.5rem;background:var(--ink);color:#fff}
 .xd-team-card h2{color:#fff;font-size:var(--t-h3);line-height:1.12;letter-spacing:-.015em}
 .xd-team-card .xd-btn{margin-top:1.25rem}
@@ -212,22 +212,25 @@
 }
 
 /* ---------- Livelier home ----------
-   Hero: logo centred on the shelf photo, tall capital headline with the second line in mint, every button inside the hero.
-   "Need help with" is a mint band of rows, the team photo is a full-width dark band, opening hours are a third card and the drawn map is gone.
+   Hero: logo centred on the shelf photo, tall capital headline with the second line in the logo green, every button inside the hero.
+   "Need help with" is a pale blue band of rows, the team photo is a full-width dark band, opening hours are a third card and the drawn map is gone.
    Motion is unchanged: the hero rises once on load and arrows nudge on hover. */
 @font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/barlow-condensed-700.woff2) format("woff2")}
 .xd-hero-card{display:block;min-height:0}
 .xd-hero-bg{inset:0 0 auto;height:21rem;object-position:50% 0;transform:none}
-.xd-hero-card::after{background:linear-gradient(to bottom,rgba(0,52,73,.08) 0,rgba(0,52,73,.2) 8.5rem,rgba(0,52,73,.9) 16.5rem,var(--ink) 20.5rem)}
+.xd-hero-card::after{background:linear-gradient(to bottom,rgba(5,58,109,.08) 0,rgba(5,58,109,.2) 8.5rem,rgba(5,58,109,.9) 16.5rem,var(--ink) 20.5rem)}
 .xd-hero-text{margin-inline:auto;padding:1.75rem 0 2rem}
 .xd-hero .hero-mark{width:min(58vw,13.5rem);margin-bottom:6.5rem}
 .xd-hero h1{margin-top:0;font:700 min(13.4vw,6.5rem)/.96 "Barlow Condensed",var(--display);font-variation-settings:normal;letter-spacing:.01em;text-transform:uppercase;text-shadow:none}
-.xd-hero h1 em{display:block;color:var(--mint);font-style:normal;white-space:nowrap}
+.xd-hero h1 em{display:block;color:var(--loud);font-style:normal;white-space:nowrap}
 .xd-hero .lede{margin-top:1rem;text-shadow:none}
 .xd-actions{display:grid;justify-content:stretch;gap:.625rem;margin-top:1.5rem;text-align:left}
 .xd-actions .xd-btn{justify-content:space-between;min-height:3.25rem}
-.xd-btn.is-mint{background:var(--mint);color:var(--ink)}
-.xd-btn.is-mint .xd-go{background:var(--ink);color:#fff}
+.xd-btn.is-mint{background:var(--loud);color:var(--on-loud)}
+.xd-btn.is-mint .xd-go{background:var(--on-loud);color:#fff}
+.xd-team-card .xd-btn.is-mint{background:#fff;color:var(--ink)}
+.xd-team-card .xd-btn.is-mint .xd-go{background:var(--ink)}
+.xd-team-card .xd-btn.is-mint:hover{background:var(--aqua)}
 .xd-btn.is-mint:hover{background:#fff;color:var(--ink)}
 .xd-btn.is-mint:hover .xd-go{background:var(--ink);color:#fff}
 .xd-btn.is-plain{padding:.5rem 1.75rem}
@@ -240,19 +243,19 @@
 .xd-hero .xd-term p a{color:#fff}
 @media (min-width:48em){
   .xd-hero-bg{inset:0;height:100%}
-  .xd-hero-card::after{background:linear-gradient(to bottom,rgba(0,52,73,.1) 0,rgba(0,52,73,.25) 26%,rgba(0,52,73,.9) 54%,var(--ink) 80%)}
+  .xd-hero-card::after{background:linear-gradient(to bottom,rgba(5,58,109,.1) 0,rgba(5,58,109,.25) 26%,rgba(5,58,109,.9) 54%,var(--ink) 80%)}
   .xd-hero-text{padding:2.5rem 0 3rem}
   .xd-hero .hero-mark{width:17rem;margin-bottom:8rem}
   .xd-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:.75rem;margin-top:1.75rem}
   .xd-hero .xd-term{width:min(100%,35rem);margin:.75rem auto 0}
 }
-/* "Need help with": white rows on a mint band, so it no longer repeats the photo cards above it */
-.xd-help{margin-top:3.5rem;padding:3rem 0 3.25rem;background:#e4f7ea}
+/* "Need help with": white rows on a pale blue band, so it no longer repeats the photo cards above it */
+.xd-help{margin-top:3.5rem;padding:3rem 0 3.25rem;background:var(--pale)}
 .xd-help ul{grid-template-columns:minmax(0,1fr)}
-.xd-help li a{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.25rem 1rem;min-height:5.5rem;padding:1.125rem 1.25rem 1.25rem;border-left:.5rem solid var(--leaf);border-radius:1.125rem;background:#fff;color:var(--ink);box-shadow:0 0 0 1px rgba(0,52,73,.06)}
+.xd-help li a{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.25rem 1rem;min-height:5.5rem;padding:1.125rem 1.25rem 1.25rem;border-radius:1.125rem;background:#fff;color:var(--ink);box-shadow:0 0 0 1px rgba(5,58,109,.06)}
 .xd-help li b{grid-column:1;max-width:none}
 .xd-help li a>span:not(.xd-go){grid-column:1;margin-top:0;color:var(--slate)}
-.xd-help li .xd-go{position:static;grid-column:2;grid-row:1/span 2;background:var(--leaf);color:#fff}
+.xd-help li .xd-go{position:static;grid-column:2;grid-row:1/span 2;background:var(--ink);color:#fff}
 @media (min-width:40em){.xd-help ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (min-width:60em){
   .xd-help{margin-top:5rem;padding:4.5rem 0 5rem}
@@ -265,21 +268,21 @@
 .xd-team-card{padding:2.5rem 0 2.75rem;border-radius:0;background:none}
 .xd-team-card>div{padding:0}
 .xd-team-card h2{font-size:min(8.4vw,3.25rem);line-height:1.08}
-.xd-team-card h2 em{color:var(--mint);font-style:normal}
-.xd-team-card img{order:-1;border:.375rem solid var(--mint);border-radius:1.25rem}
+.xd-team-card h2 em{color:var(--aqua);font-style:normal}
+.xd-team-card img{order:-1;border:.375rem solid #fff;border-radius:1.25rem}
 @media (min-width:60em){
   .xd-team{padding:0}
   .xd-team-card{gap:3.5rem;padding:4rem 0}
   .xd-team-card h2{font-size:min(4.4vw,3.25rem)}
   .xd-team-card img{order:0}
 }
-/* Locations: a leaf-green top edge on each pharmacy, and opening hours as a third card in place of the drawn map */
+/* Locations: two white cards, and opening hours as a third card in place of the drawn map */
 .x-d .loc{padding-top:3.5rem;padding-bottom:4rem}
 .x-d .loc .loc-grid{grid-template-columns:minmax(0,1fr);gap:.75rem}
 .x-d .loc-grid .vr{display:none}
-.x-d .loc-item,.x-d .loc-item~.loc-item{border-top:.5rem solid var(--leaf)}
-.loc-hours{padding:1.75rem 1.5rem 2rem;border-radius:1.5rem;background:#e4f7ea}
-.loc-hours .hours th,.loc-hours .hours td{border-bottom-color:rgba(0,52,73,.18)}
+.x-d .loc-item,.x-d .loc-item~.loc-item{border-top:0}
+.loc-hours{padding:1.75rem 1.5rem 2rem;border-radius:1.5rem;background:var(--pale)}
+.loc-hours .hours th,.loc-hours .hours td{border-bottom-color:rgba(5,58,109,.18)}
 .loc-hours [data-status]{display:inline-block;margin-top:.375rem;padding:.25rem .875rem;border-radius:999px;background:var(--ink);color:#fff}
 @media (min-width:48em){.x-d .loc .loc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.loc-hours{grid-column:1/-1}}
 @media (min-width:60em){
@@ -289,15 +292,14 @@
 }
 @media (min-width:76em){.x-d .loc .loc-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.loc-hours{grid-column:auto}.x-d .loc-item,.loc-hours{padding:2.25rem 2rem 2.5rem}}
 
-/* Gentle motion: the hero photo drifts in once, each section rises in once as you reach it, and each row's green edge draws in. site.js adds .rv only when motion is allowed, so nothing is ever hidden without it */
+/* Gentle motion: the hero photo drifts in once, and each section rises in once as you reach it. site.js adds .rv only when motion is allowed, so nothing is ever hidden without it */
 .xd-hero-bg{animation:hero-drift 18s ease-out both}
 @keyframes hero-drift{from{transform:scale(1)}to{transform:scale(1.045)}}
-.xd-help li a{padding-left:1.75rem;border-left:0;background:linear-gradient(var(--leaf),var(--leaf)) left top/.5rem 100% no-repeat #fff}
+.xd-help li a{border-left:0;background:#fff}
+.xd-help li a:hover .xd-go{background:var(--slate)}
 @media (min-width:60em){.xd-help li a{padding-left:2.25rem}}
 .rv{opacity:0;transform:translateY(1.25rem)}
 .rv.in{opacity:1;transform:none;transition:opacity .8s ease var(--d,0s),transform .8s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
-.xd-help .rv a{background-size:.5rem 0}
-.xd-help .rv.in a{background-size:.5rem 100%;transition:background-size .7s cubic-bezier(.2,.7,.2,1) calc(var(--d,0s) + .35s)}
 
 /* Slower hero entrance, so it is still playing when a visitor first looks: logo, headline, line, buttons, each a beat apart, done in about 2.5 seconds */
 .xd-hero-text>*{animation:hero-rise-slow 1.4s cubic-bezier(.2,.7,.2,1) both}
